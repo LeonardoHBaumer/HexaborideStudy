@@ -1,0 +1,32 @@
+# Visualization macro for NeutronCapture
+
+/run/initialize
+
+/vis/open OGL
+/vis/viewer/set/autoRefresh false
+/vis/verbose errors
+
+/vis/drawVolume
+/vis/viewer/set/viewpointThetaPhi 120 150
+/vis/viewer/set/style surface
+/vis/viewer/set/hiddenMarker true
+
+/vis/geometry/set/visibility World 0 false
+/vis/geometry/set/colour Film   0 1.0 0.5 0.0 0.7
+/vis/geometry/set/colour Sensor 0 0.0 0.5 1.0 0.5
+
+/vis/scene/add/trajectories smooth
+/vis/modeling/trajectories/create/drawByParticleID
+/vis/modeling/trajectories/drawByParticleID-0/set neutron white
+/vis/modeling/trajectories/drawByParticleID-0/set alpha  red
+/vis/modeling/trajectories/drawByParticleID-0/set Li7    green
+/vis/modeling/trajectories/drawByParticleID-0/set gamma  yellow
+/vis/scene/endOfEventAction accumulate
+
+/vis/scene/add/axes
+/vis/scene/add/date
+
+/vis/viewer/set/autoRefresh true
+/vis/verbose warnings
+
+/run/beamOn 100

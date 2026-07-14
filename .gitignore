@@ -1,0 +1,22 @@
+# Build artifacts
+build/
+*.o
+*.so
+
+# Generated data
+*.csv
+*.root
+output/ntuple/*
+output/histo/*
+
+# Generated plots
+*.png
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor backups
+*~
+*.swp

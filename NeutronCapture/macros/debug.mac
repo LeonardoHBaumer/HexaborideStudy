@@ -1,0 +1,11 @@
+/run/initialize
+
+/detector/setMaterial  CaB6
+/detector/setGeometry  FilmSlab
+/detector/setThickness 10 um
+
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+/run/beamOn 50000

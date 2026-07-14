@@ -1,0 +1,48 @@
+#ifndef HexaborideMaterials_hh
+#define HexaborideMaterials_hh 1
+
+#include "G4Material.hh"
+#include "G4NistManager.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4Isotope.hh"
+#include "G4Element.hh"
+
+// ============================================================
+// HexaborideMaterials
+// Centralized material definitions for the HexaborideStudy
+// project. All executables (NeutronCapture, ChargedParticle-
+// Range) access materials through this class.
+//
+// Boron isotopic composition:
+//   B-10: 19.9%  (large neutron capture cross section)
+//   B-11: 80.1%  (negligible neutron capture cross section)
+//
+// Densities (measured):
+//   CaB6: 2.44 g/cm3
+//   SrB6: 3.42 g/cm3
+//   BaB6: 4.28 g/cm3
+// ============================================================
+
+class HexaborideMaterials
+{
+  public:
+    static void DefineMaterials();
+
+    // Getters for each material
+    static G4Material* GetCaB6()  { return fCaB6; }
+    static G4Material* GetSrB6()  { return fSrB6; }
+    static G4Material* GetBaB6()  { return fBaB6; }
+    static G4Material* GetAir()   { return fAir; }
+    static G4Material* GetSi()    { return fSi; }
+    static G4Material* GetVacuum(){ return fVacuum; }
+
+  private:
+    static G4Material* fCaB6;
+    static G4Material* fSrB6;
+    static G4Material* fBaB6;
+    static G4Material* fAir;
+    static G4Material* fSi;
+    static G4Material* fVacuum;
+};
+
+#endif
