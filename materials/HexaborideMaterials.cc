@@ -1,12 +1,15 @@
 #include "HexaborideMaterials.hh"
 
 // Static member initialization
-G4Material* HexaborideMaterials::fCaB6   = nullptr;
-G4Material* HexaborideMaterials::fSrB6   = nullptr;
-G4Material* HexaborideMaterials::fBaB6   = nullptr;
-G4Material* HexaborideMaterials::fAir    = nullptr;
-G4Material* HexaborideMaterials::fSi     = nullptr;
-G4Material* HexaborideMaterials::fVacuum = nullptr;
+G4Material* HexaborideMaterials::fCaB6      = nullptr;
+G4Material* HexaborideMaterials::fSrB6      = nullptr;
+G4Material* HexaborideMaterials::fBaB6      = nullptr;
+G4Material* HexaborideMaterials::fCaB6_B10  = nullptr;
+G4Material* HexaborideMaterials::fSrB6_B10  = nullptr;
+G4Material* HexaborideMaterials::fBaB6_B10  = nullptr;
+G4Material* HexaborideMaterials::fAir       = nullptr;
+G4Material* HexaborideMaterials::fSi        = nullptr;
+G4Material* HexaborideMaterials::fVacuum    = nullptr;
 
 void HexaborideMaterials::DefineMaterials()
 {
@@ -63,6 +66,26 @@ void HexaborideMaterials::DefineMaterials()
   // ============================================================
   // SUPPORT MATERIALS
   // ============================================================
+ 
+  // ============================================================
+  // HEXABORIDES WITH 100% B-10 ENRICHMENT
+  // Same densities as natural-boron variants. Only the boron
+  // isotopic composition changes.
+  // ============================================================
+  G4Element* elBoron_B10 = new G4Element("Boron_B10", "B10", 1);
+  elBoron_B10->AddIsotope(isoB10, 100.*perCent);
+
+  fCaB6_B10 = new G4Material("CaB6_B10", 2.44*g/cm3, 2);
+  fCaB6_B10->AddElement(elCa, 1);
+  fCaB6_B10->AddElement(elBoron_B10, 6);
+
+  fSrB6_B10 = new G4Material("SrB6_B10", 3.42*g/cm3, 2);
+  fSrB6_B10->AddElement(elSr, 1);
+  fSrB6_B10->AddElement(elBoron_B10, 6);
+
+  fBaB6_B10 = new G4Material("BaB6_B10", 4.28*g/cm3, 2);
+  fBaB6_B10->AddElement(elBa, 1);
+  fBaB6_B10->AddElement(elBoron_B10, 6);
 
   // Air — world volume
   fAir = nist->FindOrBuildMaterial("G4_AIR");
@@ -74,13 +97,17 @@ void HexaborideMaterials::DefineMaterials()
   fVacuum = nist->FindOrBuildMaterial("G4_Galactic");
 
   // Print material table for verification
-  G4cout << G4endl << "========================================" << G4endl;
-  G4cout << "HexaborideStudy Material Table:" << G4endl;
-  G4cout << "  CaB6  density = " << fCaB6->GetDensity()/(g/cm3)
-         << " g/cm3" << G4endl;
-  G4cout << "  SrB6  density = " << fSrB6->GetDensity()/(g/cm3)
-         << " g/cm3" << G4endl;
-  G4cout << "  BaB6  density = " << fBaB6->GetDensity()/(g/cm3)
-         << " g/cm3" << G4endl;
-  G4cout << "========================================" << G4endl << G4endl;
+  G4cout << "  CaB6      density = " << fCaB6->GetDensity()/(g/cm3)
+         << " g/cm3  (natural B)" << G4endl;
+  G4cout << "  SrB6      density = " << fSrB6->GetDensity()/(g/cm3)
+         << " g/cm3  (natural B)" << G4endl;
+  G4cout << "  BaB6      density = " << fBaB6->GetDensity()/(g/cm3)
+         << " g/cm3  (natural B)" << G4endl;
+  G4cout << "  CaB6_B10  density = " << fCaB6_B10->GetDensity()/(g/cm3)
+         << " g/cm3  (100% B-10)" << G4endl;
+  G4cout << "  SrB6_B10  density = " << fSrB6_B10->GetDensity()/(g/cm3)
+         << " g/cm3  (100% B-10)" << G4endl;
+  G4cout << "  BaB6_B10  density = " << fBaB6_B10->GetDensity()/(g/cm3)
+         << " g/cm3  (100% B-10)" << G4endl;
+
 }

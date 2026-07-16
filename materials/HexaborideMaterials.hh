@@ -29,20 +29,29 @@ class HexaborideMaterials
     static void DefineMaterials();
 
     // Getters for each material
-    static G4Material* GetCaB6()  { return fCaB6; }
-    static G4Material* GetSrB6()  { return fSrB6; }
-    static G4Material* GetBaB6()  { return fBaB6; }
-    static G4Material* GetAir()   { return fAir; }
-    static G4Material* GetSi()    { return fSi; }
-    static G4Material* GetVacuum(){ return fVacuum; }
-
+    static G4Material* GetCaB6()      { return fCaB6; }
+    static G4Material* GetSrB6()      { return fSrB6; }
+    static G4Material* GetBaB6()      { return fBaB6; }
+    // 100% B-10 enriched variants
+    static G4Material* GetCaB6_B10()  { return fCaB6_B10; }
+    static G4Material* GetSrB6_B10()  { return fSrB6_B10; }
+    static G4Material* GetBaB6_B10()  { return fBaB6_B10; }
+    static G4Material* GetAir()       { return fAir; }
+    static G4Material* GetSi()        { return fSi; }
+    static G4Material* GetVacuum()    { return fVacuum; }
+  
   private:
     static G4Material* fCaB6;
     static G4Material* fSrB6;
     static G4Material* fBaB6;
+    // 100% B-10 enriched variants
+    static G4Material* fCaB6_B10;
+    static G4Material* fSrB6_B10;
+    static G4Material* fBaB6_B10;
     static G4Material* fAir;
     static G4Material* fSi;
     static G4Material* fVacuum;
+
 };
 
 #endif

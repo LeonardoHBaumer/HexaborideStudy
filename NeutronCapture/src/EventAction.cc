@@ -10,6 +10,7 @@ EventAction::EventAction()
   fSensorEdep(0.),
   fAlphaFilmEdep(0.),
   fLi7FilmEdep(0.),
+  fOtherFilmEdep(0.),
   fCaptureFlag(false),
   fAlphaEmitted(0),
   fLi7Emitted(0),
@@ -29,6 +30,7 @@ void EventAction::BeginOfEventAction(const G4Event*)
   fSensorEdep    = 0.;
   fAlphaFilmEdep = 0.;
   fLi7FilmEdep   = 0.;
+  fOtherFilmEdep  = 0.;
 
   fCaptureFlag   = false;
 
@@ -71,13 +73,14 @@ void EventAction::EndOfEventAction(const G4Event*)
   analysisManager->FillNtupleIColumn(4,  fLi7EscapeFlag ? 1 : 0);
   analysisManager->FillNtupleDColumn(5,  fAlphaFilmEdep/keV);
   analysisManager->FillNtupleDColumn(6,  fLi7FilmEdep/keV);
-  analysisManager->FillNtupleIColumn(7,  fGamma478);
-  analysisManager->FillNtupleIColumn(8,  fAlphaEmitted);
-  analysisManager->FillNtupleIColumn(9,  fLi7Emitted);
-  analysisManager->FillNtupleIColumn(10, fAlphaToSensor);
-  analysisManager->FillNtupleIColumn(11, fLi7ToSensor);
-  analysisManager->FillNtupleIColumn(12, fAlphaForward);
-  analysisManager->FillNtupleIColumn(13, fLi7Forward);
-  analysisManager->FillNtupleIColumn(14, fGamma478Escaped);
+  analysisManager->FillNtupleDColumn(7,  fOtherFilmEdep/keV);  
+  analysisManager->FillNtupleIColumn(8,  fGamma478);
+  analysisManager->FillNtupleIColumn(9,  fAlphaEmitted);
+  analysisManager->FillNtupleIColumn(10,  fLi7Emitted);
+  analysisManager->FillNtupleIColumn(11, fAlphaToSensor);
+  analysisManager->FillNtupleIColumn(12, fLi7ToSensor);
+  analysisManager->FillNtupleIColumn(13, fAlphaForward);
+  analysisManager->FillNtupleIColumn(14, fLi7Forward);
+  analysisManager->FillNtupleIColumn(15, fGamma478Escaped);
   analysisManager->AddNtupleRow();
 }

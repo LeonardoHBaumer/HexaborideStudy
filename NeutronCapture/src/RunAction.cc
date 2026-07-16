@@ -26,20 +26,23 @@ RunAction::RunAction()
   analysisManager->CreateNtupleIColumn("Li7Escaped");         // col 4
   analysisManager->CreateNtupleDColumn("AlphaFilmEdep_keV");  // col 5
   analysisManager->CreateNtupleDColumn("Li7FilmEdep_keV");    // col 6
-  analysisManager->CreateNtupleIColumn("Gamma478");           // col 7
+  // Energy deposited in the film by particles other than alpha and Li-7.
+  // Used to compute the tight residual bound on direct ionisation (H1).
+  analysisManager->CreateNtupleDColumn("OtherFilmEdep_keV"); // col 7
+  analysisManager->CreateNtupleIColumn("Gamma478");           // col 8
   // Emitted: product was created by the capture, regardless of fate
-  analysisManager->CreateNtupleIColumn("AlphaEmitted");       // col 8
-  analysisManager->CreateNtupleIColumn("Li7Emitted");         // col 9
+  analysisManager->CreateNtupleIColumn("AlphaEmitted");       // col 9
+  analysisManager->CreateNtupleIColumn("Li7Emitted");         // col 10
   // ToSensor: product crossed the film/sensor boundary into the silicon
-  analysisManager->CreateNtupleIColumn("AlphaToSensor");      // col 10
-  analysisManager->CreateNtupleIColumn("Li7ToSensor");        // col 11
+  analysisManager->CreateNtupleIColumn("AlphaToSensor");      // col 11
+  analysisManager->CreateNtupleIColumn("Li7ToSensor");        // col 12
   // Forward: product left the film through the +Z face. Defined even
   // when no sensor is present, so it is valid in FilmSlab geometry.
-  analysisManager->CreateNtupleIColumn("AlphaForward");       // col 12
-  analysisManager->CreateNtupleIColumn("Li7Forward");         // col 13
+  analysisManager->CreateNtupleIColumn("AlphaForward");       // col 13
+  analysisManager->CreateNtupleIColumn("Li7Forward");         // col 14
   // Capture gamma that left the film without Compton-scattering,
   // i.e. still carrying its full 478 keV at the boundary.
-  analysisManager->CreateNtupleIColumn("Gamma478Escaped");    // col 14
+  analysisManager->CreateNtupleIColumn("Gamma478Escaped");    // col 15
   analysisManager->FinishNtuple();
   analysisManager->FinishNtuple();
   analysisManager->FinishNtuple();

@@ -12,24 +12,47 @@ COLUMNS = [
     'FilmEdep_keV',      # 0
     'SensorEdep_keV',    # 1
     'Captured',          # 2
-    'AlphaEscaped',      # 3   any direction, boolean per event
+    'AlphaEscaped',      # 3
     'Li7Escaped',        # 4
     'AlphaFilmEdep_keV', # 5
     'Li7FilmEdep_keV',   # 6
-    'Gamma478',          # 7
-    'AlphaEmitted',      # 8
-    'Li7Emitted',        # 9
-    'AlphaToSensor',     # 10
-    'Li7ToSensor',       # 11
-    'AlphaForward',      # 12  +Z face, works without a sensor
-    'Li7Forward',        # 13
-    'Gamma478Escaped',   # 14  left the film without Compton-scattering
+    'OtherFilmEdep_keV', # 7
+    'Gamma478',          # 8
+    'AlphaEmitted',      # 9
+    'Li7Emitted',        # 10
+    'AlphaToSensor',     # 11
+    'Li7ToSensor',       # 12
+    'AlphaForward',      # 13
+    'Li7Forward',        # 14
+    'Gamma478Escaped',   # 15
 ]
 
-MATERIALS = ['CaB6', 'SrB6', 'BaB6']
-COLORS    = {'CaB6': 'tab:green', 'SrB6': 'tab:purple', 'BaB6': 'tab:orange'}
-MARKERS   = {'CaB6': 'o', 'SrB6': 's', 'BaB6': '^'}
+MATERIALS     = ['CaB6', 'SrB6', 'BaB6']
+MATERIALS_B10 = ['CaB6_B10', 'SrB6_B10', 'BaB6_B10']
+MATERIALS_ALL = MATERIALS + MATERIALS_B10
 
+# Natural boron: solid lines
+COLORS  = {'CaB6':     'tab:green',
+            'SrB6':     'tab:purple',
+            'BaB6':     'tab:orange',
+            'CaB6_B10': 'tab:green',
+            'SrB6_B10': 'tab:purple',
+            'BaB6_B10': 'tab:orange'}
+
+MARKERS = {'CaB6':     'o',
+            'SrB6':     's',
+            'BaB6':     '^',
+            'CaB6_B10': 'o',
+            'SrB6_B10': 's',
+            'BaB6_B10': '^'}
+
+# Line styles: solid for natural boron, dashed for 100% B-10
+LINESTYLES = {'CaB6':     '-',
+              'SrB6':     '-',
+              'BaB6':     '-',
+              'CaB6_B10': '--',
+              'SrB6_B10': '--',
+              'BaB6_B10': '--'}
 
 def parse_thickness(filename):
     """'..._10p0um.csv' -> 10.0"""

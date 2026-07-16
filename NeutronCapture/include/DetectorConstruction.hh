@@ -38,6 +38,7 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     // Getters for scoring
     G4LogicalVolume* GetFilmVolume()   const { return fFilmLogical; }
     G4LogicalVolume* GetSensorVolume() const { return fSensorLogical; }
+    G4LogicalVolume* GetActiveSiVolume()  const { return fActiveSiLogical; }
 
     // Current parameter values
     G4String  GetMaterialName()  const { return fFilmMaterialName; }
@@ -47,6 +48,7 @@ class DetectorConstruction : public G4VUserDetectorConstruction
   private:
     G4VPhysicalVolume* ConstructFilmSlab();
     G4VPhysicalVolume* ConstructFilmOnSi();
+    G4VPhysicalVolume* ConstructPracticalPIN();
 
     // Film parameters
     G4String         fFilmMaterialName;
@@ -56,6 +58,7 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     // Logical volumes for scoring
     G4LogicalVolume* fFilmLogical;
     G4LogicalVolume* fSensorLogical;
+    G4LogicalVolume* fActiveSiLogical;
 
     // Messenger for runtime parameter changes
     DetectorMessenger* fMessenger;

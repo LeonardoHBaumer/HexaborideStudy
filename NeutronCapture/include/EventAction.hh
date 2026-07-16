@@ -32,6 +32,11 @@ class EventAction : public G4UserEventAction
     void AddSensorEdep(G4double e)    { fSensorEdep += e; }
     void AddAlphaFilmEdep(G4double e) { fAlphaFilmEdep += e; }
     void AddLi7FilmEdep(G4double e)   { fLi7FilmEdep += e; }
+    // Energy deposited in the film by any particle other than alpha and
+    // Li-7. Includes gamma Compton electrons, delta rays, and any other
+    // secondary. Used to compute the tight residual bound on H1.
+    void AddOtherFilmEdep(G4double e) { fOtherFilmEdep += e; }
+
 
     // Capture flag
     void SetCaptureFlag()             { fCaptureFlag = true; }
@@ -65,6 +70,7 @@ class EventAction : public G4UserEventAction
     G4double fSensorEdep;
     G4double fAlphaFilmEdep;
     G4double fLi7FilmEdep;
+    G4double fOtherFilmEdep;
 
     G4bool   fCaptureFlag;
 

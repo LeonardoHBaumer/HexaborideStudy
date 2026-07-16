@@ -40,10 +40,16 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   // ---- Energy deposition ----
   if (preVol == filmVol && edep > 0.) {
     fEventAction->AddFilmEdep(edep);
-    if (isAlpha) fEventAction->AddAlphaFilmEdep(edep);
-    if (isLi7)   fEventAction->AddLi7FilmEdep(edep);
+    if (isAlpha) {
+      fEventAction->AddAlphaFilmEdep(edep);
+    } else if (isLi7) {
+      fEventAction->AddLi7FilmEdep(edep);
+    } else {
+      fEventAction->AddOtherFilmEdep(edep);
+    }
   }
 
+  // ---- Energy deposition in sensor ----
   if (sensorVol && preVol == sensorVol && edep > 0.) {
     fEventAction->AddSensorEdep(edep);
   }
