@@ -18,7 +18,15 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction* det)
   fSetMaterialCmd->SetGuidance("Set film material.");
   fSetMaterialCmd->SetGuidance("Options: CaB6, SrB6, BaB6");
   fSetMaterialCmd->SetParameterName("material", false);
-  fSetMaterialCmd->SetCandidates("CaB6 SrB6 BaB6 CaB6_B10 SrB6_B10 BaB6_B10");
+  fSetMaterialCmd->SetCandidates(
+    "CaB6 SrB6 BaB6 "
+    "CaB6_B10 SrB6_B10 BaB6_B10 "
+    "CaB6_Li1 CaB6_Li25 "
+    "SrB6_Li1 SrB6_Li25 "
+    "BaB6_Li1 BaB6_Li25 "
+    "CaB6_B10_Li1 CaB6_B10_Li25 "
+    "SrB6_B10_Li1 SrB6_B10_Li25 "
+    "BaB6_B10_Li1 BaB6_B10_Li25");
   fSetMaterialCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
   // /detector/setThickness

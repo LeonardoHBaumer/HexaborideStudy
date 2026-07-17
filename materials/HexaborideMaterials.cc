@@ -1,15 +1,27 @@
 #include "HexaborideMaterials.hh"
 
 // Static member initialization
-G4Material* HexaborideMaterials::fCaB6      = nullptr;
-G4Material* HexaborideMaterials::fSrB6      = nullptr;
-G4Material* HexaborideMaterials::fBaB6      = nullptr;
-G4Material* HexaborideMaterials::fCaB6_B10  = nullptr;
-G4Material* HexaborideMaterials::fSrB6_B10  = nullptr;
-G4Material* HexaborideMaterials::fBaB6_B10  = nullptr;
-G4Material* HexaborideMaterials::fAir       = nullptr;
-G4Material* HexaborideMaterials::fSi        = nullptr;
-G4Material* HexaborideMaterials::fVacuum    = nullptr;
+G4Material* HexaborideMaterials::fCaB6         = nullptr;
+G4Material* HexaborideMaterials::fSrB6         = nullptr;
+G4Material* HexaborideMaterials::fBaB6         = nullptr;
+G4Material* HexaborideMaterials::fCaB6_B10     = nullptr;
+G4Material* HexaborideMaterials::fSrB6_B10     = nullptr;
+G4Material* HexaborideMaterials::fBaB6_B10     = nullptr;
+G4Material* HexaborideMaterials::fCaB6_Li1     = nullptr;
+G4Material* HexaborideMaterials::fCaB6_Li25    = nullptr;
+G4Material* HexaborideMaterials::fSrB6_Li1     = nullptr;
+G4Material* HexaborideMaterials::fSrB6_Li25    = nullptr;
+G4Material* HexaborideMaterials::fBaB6_Li1     = nullptr;
+G4Material* HexaborideMaterials::fBaB6_Li25    = nullptr;
+G4Material* HexaborideMaterials::fCaB6_B10_Li1  = nullptr;
+G4Material* HexaborideMaterials::fCaB6_B10_Li25 = nullptr;
+G4Material* HexaborideMaterials::fSrB6_B10_Li1  = nullptr;
+G4Material* HexaborideMaterials::fSrB6_B10_Li25 = nullptr;
+G4Material* HexaborideMaterials::fBaB6_B10_Li1  = nullptr;
+G4Material* HexaborideMaterials::fBaB6_B10_Li25 = nullptr;
+G4Material* HexaborideMaterials::fAir          = nullptr;
+G4Material* HexaborideMaterials::fSi           = nullptr;
+G4Material* HexaborideMaterials::fVacuum       = nullptr;
 
 void HexaborideMaterials::DefineMaterials()
 {
@@ -17,10 +29,8 @@ void HexaborideMaterials::DefineMaterials()
 
   // ============================================================
   // BORON WITH EXPLICIT ISOTOPIC COMPOSITION
-  // Required for neutron HP physics to use correct cross
-  // sections for each isotope separately.
-  // B-10: 19.9% — large capture cross section (~3840 barns)
-  // B-11: 80.1% — negligible capture cross section (~0.005 b)
+  // B-10: 19.9% -- large capture cross section (~3840 barns)
+  // B-11: 80.1% -- negligible capture cross section (~0.005 b)
   // ============================================================
   G4Isotope* isoB10 = new G4Isotope("B10", 5, 10, 10.0129*g/mole);
   G4Isotope* isoB11 = new G4Isotope("B11", 5, 11, 11.0093*g/mole);
@@ -30,6 +40,29 @@ void HexaborideMaterials::DefineMaterials()
   elBoron->AddIsotope(isoB11, 80.1*perCent);
 
   // ============================================================
+  // BORON 100% B-10
+  // ============================================================
+  G4Element* elBoron_B10 = new G4Element("Boron_B10", "B10", 1);
+  elBoron_B10->AddIsotope(isoB10, 100.*perCent);
+
+  // ============================================================
+  // LITHIUM WITH NATURAL ISOTOPIC COMPOSITION
+  // Li-6: 7.5%  (~940 barns at 25 meV)
+  // Li-7: 92.5% (negligible)
+  // Li atomic fraction -> atoms per MB6: x = 7p/(1-p)
+  // 1.0 at%: x = 0.07071   2.5 at%: x = 0.17949
+  // ============================================================
+  G4Isotope* isoLi6 = new G4Isotope("Li6", 3, 6, 6.0151*g/mole);
+  G4Isotope* isoLi7 = new G4Isotope("Li7", 3, 7, 7.0160*g/mole);
+
+  G4Element* elLi = new G4Element("Lithium", "Li", 2);
+  elLi->AddIsotope(isoLi6,  7.5*perCent);
+  elLi->AddIsotope(isoLi7, 92.5*perCent);
+
+  const G4double xLi1  = 0.07071;
+  const G4double xLi25 = 0.17949;
+
+  // ============================================================
   // METAL ELEMENTS FROM NIST
   // ============================================================
   G4Element* elCa = nist->FindOrBuildElement("Ca");
@@ -37,44 +70,24 @@ void HexaborideMaterials::DefineMaterials()
   G4Element* elBa = nist->FindOrBuildElement("Ba");
 
   // ============================================================
-  // CaB6 — Calcium Hexaboride
-  // Formula: 1 Ca + 6 B
-  // Density: 2.44 g/cm3 (measured)
+  // UNDOPED HEXABORIDES — NATURAL BORON
+  // Densities: measured values for laboratory samples.
   // ============================================================
   fCaB6 = new G4Material("CaB6", 2.44*g/cm3, 2);
   fCaB6->AddElement(elCa, 1);
   fCaB6->AddElement(elBoron, 6);
 
-  // ============================================================
-  // SrB6 — Strontium Hexaboride
-  // Formula: 1 Sr + 6 B
-  // Density: 3.42 g/cm3 (measured)
-  // ============================================================
   fSrB6 = new G4Material("SrB6", 3.42*g/cm3, 2);
   fSrB6->AddElement(elSr, 1);
   fSrB6->AddElement(elBoron, 6);
 
-  // ============================================================
-  // BaB6 — Barium Hexaboride
-  // Formula: 1 Ba + 6 B
-  // Density: 4.28 g/cm3 (measured)
-  // ============================================================
   fBaB6 = new G4Material("BaB6", 4.28*g/cm3, 2);
   fBaB6->AddElement(elBa, 1);
   fBaB6->AddElement(elBoron, 6);
 
   // ============================================================
-  // SUPPORT MATERIALS
+  // UNDOPED HEXABORIDES — 100% B-10
   // ============================================================
- 
-  // ============================================================
-  // HEXABORIDES WITH 100% B-10 ENRICHMENT
-  // Same densities as natural-boron variants. Only the boron
-  // isotopic composition changes.
-  // ============================================================
-  G4Element* elBoron_B10 = new G4Element("Boron_B10", "B10", 1);
-  elBoron_B10->AddIsotope(isoB10, 100.*perCent);
-
   fCaB6_B10 = new G4Material("CaB6_B10", 2.44*g/cm3, 2);
   fCaB6_B10->AddElement(elCa, 1);
   fCaB6_B10->AddElement(elBoron_B10, 6);
@@ -87,27 +100,136 @@ void HexaborideMaterials::DefineMaterials()
   fBaB6_B10->AddElement(elBa, 1);
   fBaB6_B10->AddElement(elBoron_B10, 6);
 
-  // Air — world volume
-  fAir = nist->FindOrBuildMaterial("G4_AIR");
+  // ============================================================
+  // LI-DOPED HEXABORIDES — NATURAL BORON
+  // Built by mass fraction to allow non-integer Li stoichiometry.
+  // M(Li_nat) = 6.941 g/mol
+  // 1.0 at%: x=0.07071 Li per MB6
+  // 2.5 at%: x=0.17949 Li per MB6
+  // ============================================================
 
-  // Silicon — ideal sensor substrate (film-on-Si geometry)
-  fSi = nist->FindOrBuildMaterial("G4_Si");
+  // CaB6_Li1: M = 40.078 + 6*10.811 + 0.07071*6.941 = 105.435 g/mol
+  fCaB6_Li1 = new G4Material("CaB6_Li1", 2.451*g/cm3, 3);
+  fCaB6_Li1->AddElement(elCa,    40.078/105.435);
+  fCaB6_Li1->AddElement(elBoron, 64.866/105.435);
+  fCaB6_Li1->AddElement(elLi,     0.491/105.435);
 
-  // Vacuum — for bare film geometry
+  // CaB6_Li25: M = 40.078 + 64.866 + 0.17949*6.941 = 106.189 g/mol
+  fCaB6_Li25 = new G4Material("CaB6_Li25", 2.469*g/cm3, 3);
+  fCaB6_Li25->AddElement(elCa,    40.078/106.189);
+  fCaB6_Li25->AddElement(elBoron, 64.866/106.189);
+  fCaB6_Li25->AddElement(elLi,     1.245/106.189);
+
+  // SrB6_Li1: M = 87.620 + 64.866 + 0.491 = 152.977 g/mol
+  fSrB6_Li1 = new G4Material("SrB6_Li1", 3.431*g/cm3, 3);
+  fSrB6_Li1->AddElement(elSr,    87.620/152.977);
+  fSrB6_Li1->AddElement(elBoron, 64.866/152.977);
+  fSrB6_Li1->AddElement(elLi,     0.491/152.977);
+
+  // SrB6_Li25: M = 87.620 + 64.866 + 1.245 = 153.731 g/mol
+  fSrB6_Li25 = new G4Material("SrB6_Li25", 3.449*g/cm3, 3);
+  fSrB6_Li25->AddElement(elSr,    87.620/153.731);
+  fSrB6_Li25->AddElement(elBoron, 64.866/153.731);
+  fSrB6_Li25->AddElement(elLi,     1.245/153.731);
+
+  // BaB6_Li1: M = 137.327 + 64.866 + 0.491 = 202.684 g/mol
+  fBaB6_Li1 = new G4Material("BaB6_Li1", 4.272*g/cm3, 3);
+  fBaB6_Li1->AddElement(elBa,    137.327/202.684);
+  fBaB6_Li1->AddElement(elBoron,  64.866/202.684);
+  fBaB6_Li1->AddElement(elLi,      0.491/202.684);
+
+  // BaB6_Li25: M = 137.327 + 64.866 + 1.245 = 203.438 g/mol
+  fBaB6_Li25 = new G4Material("BaB6_Li25", 4.288*g/cm3, 3);
+  fBaB6_Li25->AddElement(elBa,    137.327/203.438);
+  fBaB6_Li25->AddElement(elBoron,  64.866/203.438);
+  fBaB6_Li25->AddElement(elLi,      1.245/203.438);
+
+  // ============================================================
+  // LI-DOPED HEXABORIDES — 100% B-10
+  // M(B-10) = 10.013 g/mol
+  // ============================================================
+
+  // CaB6_B10_Li1: M = 40.078 + 6*10.013 + 0.07071*6.941 = 100.634 g/mol
+  fCaB6_B10_Li1 = new G4Material("CaB6_B10_Li1", 2.451*g/cm3, 3);
+  fCaB6_B10_Li1->AddElement(elCa,        40.078/100.634);
+  fCaB6_B10_Li1->AddElement(elBoron_B10,  60.078/100.634);
+  fCaB6_B10_Li1->AddElement(elLi,          0.478/100.634);
+
+  // CaB6_B10_Li25: M = 40.078 + 60.078 + 0.17949*6.941 = 101.401 g/mol
+  fCaB6_B10_Li25 = new G4Material("CaB6_B10_Li25", 2.469*g/cm3, 3);
+  fCaB6_B10_Li25->AddElement(elCa,        40.078/101.401);
+  fCaB6_B10_Li25->AddElement(elBoron_B10,  60.078/101.401);
+  fCaB6_B10_Li25->AddElement(elLi,          1.245/101.401);
+
+  // SrB6_B10_Li1: M = 87.620 + 60.078 + 0.478 = 148.176 g/mol
+  fSrB6_B10_Li1 = new G4Material("SrB6_B10_Li1", 3.431*g/cm3, 3);
+  fSrB6_B10_Li1->AddElement(elSr,         87.620/148.176);
+  fSrB6_B10_Li1->AddElement(elBoron_B10,   60.078/148.176);
+  fSrB6_B10_Li1->AddElement(elLi,           0.478/148.176);
+
+  // SrB6_B10_Li25: M = 87.620 + 60.078 + 1.245 = 148.943 g/mol
+  fSrB6_B10_Li25 = new G4Material("SrB6_B10_Li25", 3.449*g/cm3, 3);
+  fSrB6_B10_Li25->AddElement(elSr,         87.620/148.943);
+  fSrB6_B10_Li25->AddElement(elBoron_B10,   60.078/148.943);
+  fSrB6_B10_Li25->AddElement(elLi,           1.245/148.943);
+
+  // BaB6_B10_Li1: M = 137.327 + 60.078 + 0.478 = 197.883 g/mol
+  fBaB6_B10_Li1 = new G4Material("BaB6_B10_Li1", 4.272*g/cm3, 3);
+  fBaB6_B10_Li1->AddElement(elBa,         137.327/197.883);
+  fBaB6_B10_Li1->AddElement(elBoron_B10,   60.078/197.883);
+  fBaB6_B10_Li1->AddElement(elLi,           0.478/197.883);
+
+  // BaB6_B10_Li25: M = 137.327 + 60.078 + 1.245 = 198.650 g/mol
+  fBaB6_B10_Li25 = new G4Material("BaB6_B10_Li25", 4.288*g/cm3, 3);
+  fBaB6_B10_Li25->AddElement(elBa,         137.327/198.650);
+  fBaB6_B10_Li25->AddElement(elBoron_B10,   60.078/198.650);
+  fBaB6_B10_Li25->AddElement(elLi,           1.245/198.650);
+
+  // ============================================================
+  // SUPPORT MATERIALS
+  // ============================================================
+  fAir    = nist->FindOrBuildMaterial("G4_AIR");
+  fSi     = nist->FindOrBuildMaterial("G4_Si");
   fVacuum = nist->FindOrBuildMaterial("G4_Galactic");
 
   // Print material table for verification
-  G4cout << "  CaB6      density = " << fCaB6->GetDensity()/(g/cm3)
+  G4cout << G4endl << "========================================" << G4endl;
+  G4cout << "HexaborideStudy Material Table:" << G4endl;
+  G4cout << "  CaB6         density = " << fCaB6->GetDensity()/(g/cm3)
          << " g/cm3  (natural B)" << G4endl;
-  G4cout << "  SrB6      density = " << fSrB6->GetDensity()/(g/cm3)
+  G4cout << "  SrB6         density = " << fSrB6->GetDensity()/(g/cm3)
          << " g/cm3  (natural B)" << G4endl;
-  G4cout << "  BaB6      density = " << fBaB6->GetDensity()/(g/cm3)
+  G4cout << "  BaB6         density = " << fBaB6->GetDensity()/(g/cm3)
          << " g/cm3  (natural B)" << G4endl;
-  G4cout << "  CaB6_B10  density = " << fCaB6_B10->GetDensity()/(g/cm3)
+  G4cout << "  CaB6_B10     density = " << fCaB6_B10->GetDensity()/(g/cm3)
          << " g/cm3  (100% B-10)" << G4endl;
-  G4cout << "  SrB6_B10  density = " << fSrB6_B10->GetDensity()/(g/cm3)
+  G4cout << "  SrB6_B10     density = " << fSrB6_B10->GetDensity()/(g/cm3)
          << " g/cm3  (100% B-10)" << G4endl;
-  G4cout << "  BaB6_B10  density = " << fBaB6_B10->GetDensity()/(g/cm3)
+  G4cout << "  BaB6_B10     density = " << fBaB6_B10->GetDensity()/(g/cm3)
          << " g/cm3  (100% B-10)" << G4endl;
-
+  G4cout << "  CaB6_Li1     density = " << fCaB6_Li1->GetDensity()/(g/cm3)
+         << " g/cm3  (natural B, 1.0 at% Li)" << G4endl;
+  G4cout << "  CaB6_Li25    density = " << fCaB6_Li25->GetDensity()/(g/cm3)
+         << " g/cm3  (natural B, 2.5 at% Li)" << G4endl;
+  G4cout << "  SrB6_Li1     density = " << fSrB6_Li1->GetDensity()/(g/cm3)
+         << " g/cm3  (natural B, 1.0 at% Li)" << G4endl;
+  G4cout << "  SrB6_Li25    density = " << fSrB6_Li25->GetDensity()/(g/cm3)
+         << " g/cm3  (natural B, 2.5 at% Li)" << G4endl;
+  G4cout << "  BaB6_Li1     density = " << fBaB6_Li1->GetDensity()/(g/cm3)
+         << " g/cm3  (natural B, 1.0 at% Li)" << G4endl;
+  G4cout << "  BaB6_Li25    density = " << fBaB6_Li25->GetDensity()/(g/cm3)
+         << " g/cm3  (natural B, 2.5 at% Li)" << G4endl;
+  G4cout << "  CaB6_B10_Li1  density = " << fCaB6_B10_Li1->GetDensity()/(g/cm3)
+         << " g/cm3  (100% B-10, 1.0 at% Li)" << G4endl;
+  G4cout << "  CaB6_B10_Li25 density = " << fCaB6_B10_Li25->GetDensity()/(g/cm3)
+         << " g/cm3  (100% B-10, 2.5 at% Li)" << G4endl;
+  G4cout << "  SrB6_B10_Li1  density = " << fSrB6_B10_Li1->GetDensity()/(g/cm3)
+         << " g/cm3  (100% B-10, 1.0 at% Li)" << G4endl;
+  G4cout << "  SrB6_B10_Li25 density = " << fSrB6_B10_Li25->GetDensity()/(g/cm3)
+         << " g/cm3  (100% B-10, 2.5 at% Li)" << G4endl;
+  G4cout << "  BaB6_B10_Li1  density = " << fBaB6_B10_Li1->GetDensity()/(g/cm3)
+         << " g/cm3  (100% B-10, 1.0 at% Li)" << G4endl;
+  G4cout << "  BaB6_B10_Li25 density = " << fBaB6_B10_Li25->GetDensity()/(g/cm3)
+         << " g/cm3  (100% B-10, 2.5 at% Li)" << G4endl;
+  G4cout << "========================================" << G4endl << G4endl;
 }

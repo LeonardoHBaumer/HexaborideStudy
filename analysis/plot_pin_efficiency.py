@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import os
 
-from hexdata import (load_sweep, MATERIALS, MATERIALS_B10, COLORS,
+from hexdata import (load_sweep, NATURAL_MATS, B10_MATS, COLORS,
                      MARKERS, LINESTYLES, OUT_DIR, binom_err)
 
 
@@ -17,43 +17,39 @@ def extract(df):
     }
 
 
-fig, ax = plt.subplots(figsize=(8.5, 6))
+def label(mat):
+    return mat.replace('_B10', '').replace('_Li1', ' + 1.0 at% Li') \
+              .replace('_Li25', ' + 2.5 at% Li')
 
-for mat in MATERIALS + MATERIALS_B10:
-    d = load_sweep(mat, 'PracticalPIN', extract)
-    if d is None:
-        continue
-    label = mat.replace('_B10', ' (100% B-10)') if '_B10' in mat else mat
-    ax.errorbar(d['t'], np.array(d['eff']) * 100,
-                yerr=np.array(d['eff_err']) * 100,
-                marker=MARKERS[mat], color=COLORS[mat],
-                linestyle=LINESTYLES[mat],
-                label=label, capsize=3, markersize=6, linewidth=1.5)
 
-ax.set_xlabel('Converter thickness (µm)')
-ax.set_ylabel('ActiveSi detection efficiency at 100 keV (%)')
-ax.set_title('Practical planar PIN: converter thickness sweep\n'
-             'Solid: natural boron (19.9% B-10)   Dashed: 100% B-10')
-ax.grid(True, alpha=0.3)
-ax.legend(fontsize=9)
+fig, axes = plt.subplots(1, 2, figsize=(14, 6), sharey=True)
+titles = ['Natural boron (19.9% B-10)', '100% B-10']
+
+for ax, mats, title in zip(axes, [NATURAL_MATS, B10_MATS], titles):
+    for mat in mats:
+        d = load_sweep(mat, 'PracticalPIN', extract)
+        if d is None:
+            continue
+        ax.errorbar(d['t'], np.array(d['eff']) * 100,
+                    yerr=np.array(d['eff_err']) * 100,
+                    marker=MARKERS[mat], color=COLORS[mat],
+                    linestyle=LINESTYLES[mat],
+                    label=label(mat), capsize=3, markersize=5, linewidth=1.5)
+    ax.set_xlabel('Converter thickness (µm)')
+    ax.set_title(title)
+    ax.grid(True, alpha=0.3)
+    ax.legend(fontsize=8)
+
+axes[0].set_ylabel('ActiveSi detection efficiency at 100 keV (%)')
+fig.suptitle('Practical planar PIN: converter thickness sweep', y=1.01)
 
 plt.tight_layout()
 outfile = os.path.join(OUT_DIR, 'pin_efficiency.png')
-plt.savefig(outfile, dpi=150)
+plt.savefig(outfile, dpi=150, bbox_inches='tight')
 plt.show()
 
-print(f"\n{'Material':<12} {'t(um)':>7} {'Cap(%)':>8} {'Eff@100keV(%)':>15}")
-print("-" * 46)
-for mat in MATERIALS + MATERIALS_B10:
-    d = load_sweep(mat, 'PracticalPIN', extract)
-    if d is None:
-        continue
-    for i, t in enumerate(d['t']):
-        print(f"{mat:<12} {t:>7.1f} {d['capture'][i]*100:>8.3f} "
-              f"{d['eff'][i]*100:>15.4f}")
-
 print("\nPeak efficiency (100 keV threshold):")
-for mat in MATERIALS + MATERIALS_B10:
+for mat in NATURAL_MATS + B10_MATS:
     d = load_sweep(mat, 'PracticalPIN', extract)
     if d is None:
         continue

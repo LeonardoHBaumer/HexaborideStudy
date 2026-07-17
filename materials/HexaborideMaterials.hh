@@ -36,6 +36,20 @@ class HexaborideMaterials
     static G4Material* GetCaB6_B10()  { return fCaB6_B10; }
     static G4Material* GetSrB6_B10()  { return fSrB6_B10; }
     static G4Material* GetBaB6_B10()  { return fBaB6_B10; }
+    // Li-doped variants — natural boron
+    static G4Material* GetCaB6_Li1()    { return fCaB6_Li1; }
+    static G4Material* GetCaB6_Li25()   { return fCaB6_Li25; }
+    static G4Material* GetSrB6_Li1()    { return fSrB6_Li1; }
+    static G4Material* GetSrB6_Li25()   { return fSrB6_Li25; }
+    static G4Material* GetBaB6_Li1()    { return fBaB6_Li1; }
+    static G4Material* GetBaB6_Li25()   { return fBaB6_Li25; }
+    // Li-doped variants — 100% B-10
+    static G4Material* GetCaB6_B10_Li1()  { return fCaB6_B10_Li1; }
+    static G4Material* GetCaB6_B10_Li25() { return fCaB6_B10_Li25; }
+    static G4Material* GetSrB6_B10_Li1()  { return fSrB6_B10_Li1; }
+    static G4Material* GetSrB6_B10_Li25() { return fSrB6_B10_Li25; }
+    static G4Material* GetBaB6_B10_Li1()  { return fBaB6_B10_Li1; }
+    static G4Material* GetBaB6_B10_Li25() { return fBaB6_B10_Li25; }
     static G4Material* GetAir()       { return fAir; }
     static G4Material* GetSi()        { return fSi; }
     static G4Material* GetVacuum()    { return fVacuum; }
@@ -48,6 +62,20 @@ class HexaborideMaterials
     static G4Material* fCaB6_B10;
     static G4Material* fSrB6_B10;
     static G4Material* fBaB6_B10;
+   // Li-doped variants — natural boron
+    static G4Material* fCaB6_Li1;
+    static G4Material* fCaB6_Li25;
+    static G4Material* fSrB6_Li1;
+    static G4Material* fSrB6_Li25;
+    static G4Material* fBaB6_Li1;
+    static G4Material* fBaB6_Li25;
+    // Li-doped variants — 100% B-10
+    static G4Material* fCaB6_B10_Li1;
+    static G4Material* fCaB6_B10_Li25;
+    static G4Material* fSrB6_B10_Li1;
+    static G4Material* fSrB6_B10_Li25;
+    static G4Material* fBaB6_B10_Li1;
+    static G4Material* fBaB6_B10_Li25;
     static G4Material* fAir;
     static G4Material* fSi;
     static G4Material* fVacuum;

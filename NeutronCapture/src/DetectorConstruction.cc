@@ -72,7 +72,19 @@ G4VPhysicalVolume* DetectorConstruction::ConstructFilmSlab()
   else if (fFilmMaterialName == "BaB6")     filmMat = HexaborideMaterials::GetBaB6();
   else if (fFilmMaterialName == "CaB6_B10") filmMat = HexaborideMaterials::GetCaB6_B10();
   else if (fFilmMaterialName == "SrB6_B10") filmMat = HexaborideMaterials::GetSrB6_B10();
-  else if (fFilmMaterialName == "BaB6_B10") filmMat = HexaborideMaterials::GetBaB6_B10();
+  else if (fFilmMaterialName == "BaB6_B10")     filmMat = HexaborideMaterials::GetBaB6_B10();
+  else if (fFilmMaterialName == "CaB6_Li1")     filmMat = HexaborideMaterials::GetCaB6_Li1();
+  else if (fFilmMaterialName == "CaB6_Li25")    filmMat = HexaborideMaterials::GetCaB6_Li25();
+  else if (fFilmMaterialName == "SrB6_Li1")     filmMat = HexaborideMaterials::GetSrB6_Li1();
+  else if (fFilmMaterialName == "SrB6_Li25")    filmMat = HexaborideMaterials::GetSrB6_Li25();
+  else if (fFilmMaterialName == "BaB6_Li1")     filmMat = HexaborideMaterials::GetBaB6_Li1();
+  else if (fFilmMaterialName == "BaB6_Li25")    filmMat = HexaborideMaterials::GetBaB6_Li25();
+  else if (fFilmMaterialName == "CaB6_B10_Li1")  filmMat = HexaborideMaterials::GetCaB6_B10_Li1();
+  else if (fFilmMaterialName == "CaB6_B10_Li25") filmMat = HexaborideMaterials::GetCaB6_B10_Li25();
+  else if (fFilmMaterialName == "SrB6_B10_Li1")  filmMat = HexaborideMaterials::GetSrB6_B10_Li1();
+  else if (fFilmMaterialName == "SrB6_B10_Li25") filmMat = HexaborideMaterials::GetSrB6_B10_Li25();
+  else if (fFilmMaterialName == "BaB6_B10_Li1")  filmMat = HexaborideMaterials::GetBaB6_B10_Li1();
+  else if (fFilmMaterialName == "BaB6_B10_Li25") filmMat = HexaborideMaterials::GetBaB6_B10_Li25();
   else {
     G4cerr << "Unknown material: " << fFilmMaterialName
            << ". Using CaB6." << G4endl;
@@ -129,7 +141,19 @@ G4VPhysicalVolume* DetectorConstruction::ConstructFilmOnSi()
   else if (fFilmMaterialName == "BaB6")     filmMat = HexaborideMaterials::GetBaB6();
   else if (fFilmMaterialName == "CaB6_B10") filmMat = HexaborideMaterials::GetCaB6_B10();
   else if (fFilmMaterialName == "SrB6_B10") filmMat = HexaborideMaterials::GetSrB6_B10();
-  else if (fFilmMaterialName == "BaB6_B10") filmMat = HexaborideMaterials::GetBaB6_B10();
+  else if (fFilmMaterialName == "BaB6_B10")     filmMat = HexaborideMaterials::GetBaB6_B10();
+  else if (fFilmMaterialName == "CaB6_Li1")     filmMat = HexaborideMaterials::GetCaB6_Li1();
+  else if (fFilmMaterialName == "CaB6_Li25")    filmMat = HexaborideMaterials::GetCaB6_Li25();
+  else if (fFilmMaterialName == "SrB6_Li1")     filmMat = HexaborideMaterials::GetSrB6_Li1();
+  else if (fFilmMaterialName == "SrB6_Li25")    filmMat = HexaborideMaterials::GetSrB6_Li25();
+  else if (fFilmMaterialName == "BaB6_Li1")     filmMat = HexaborideMaterials::GetBaB6_Li1();
+  else if (fFilmMaterialName == "BaB6_Li25")    filmMat = HexaborideMaterials::GetBaB6_Li25();
+  else if (fFilmMaterialName == "CaB6_B10_Li1")  filmMat = HexaborideMaterials::GetCaB6_B10_Li1();
+  else if (fFilmMaterialName == "CaB6_B10_Li25") filmMat = HexaborideMaterials::GetCaB6_B10_Li25();
+  else if (fFilmMaterialName == "SrB6_B10_Li1")  filmMat = HexaborideMaterials::GetSrB6_B10_Li1();
+  else if (fFilmMaterialName == "SrB6_B10_Li25") filmMat = HexaborideMaterials::GetSrB6_B10_Li25();
+  else if (fFilmMaterialName == "BaB6_B10_Li1")  filmMat = HexaborideMaterials::GetBaB6_B10_Li1();
+  else if (fFilmMaterialName == "BaB6_B10_Li25") filmMat = HexaborideMaterials::GetBaB6_B10_Li25();
   else {
     G4cerr << "Unknown material: " << fFilmMaterialName
            << ". Using CaB6." << G4endl;
@@ -231,7 +255,19 @@ G4VPhysicalVolume* DetectorConstruction::ConstructPracticalPIN()
   else if (fFilmMaterialName == "BaB6")     filmMat = HexaborideMaterials::GetBaB6();
   else if (fFilmMaterialName == "CaB6_B10") filmMat = HexaborideMaterials::GetCaB6_B10();
   else if (fFilmMaterialName == "SrB6_B10") filmMat = HexaborideMaterials::GetSrB6_B10();
-  else if (fFilmMaterialName == "BaB6_B10") filmMat = HexaborideMaterials::GetBaB6_B10();
+  else if (fFilmMaterialName == "BaB6_B10")     filmMat = HexaborideMaterials::GetBaB6_B10();
+  else if (fFilmMaterialName == "CaB6_Li1")     filmMat = HexaborideMaterials::GetCaB6_Li1();
+  else if (fFilmMaterialName == "CaB6_Li25")    filmMat = HexaborideMaterials::GetCaB6_Li25();
+  else if (fFilmMaterialName == "SrB6_Li1")     filmMat = HexaborideMaterials::GetSrB6_Li1();
+  else if (fFilmMaterialName == "SrB6_Li25")    filmMat = HexaborideMaterials::GetSrB6_Li25();
+  else if (fFilmMaterialName == "BaB6_Li1")     filmMat = HexaborideMaterials::GetBaB6_Li1();
+  else if (fFilmMaterialName == "BaB6_Li25")    filmMat = HexaborideMaterials::GetBaB6_Li25();
+  else if (fFilmMaterialName == "CaB6_B10_Li1")  filmMat = HexaborideMaterials::GetCaB6_B10_Li1();
+  else if (fFilmMaterialName == "CaB6_B10_Li25") filmMat = HexaborideMaterials::GetCaB6_B10_Li25();
+  else if (fFilmMaterialName == "SrB6_B10_Li1")  filmMat = HexaborideMaterials::GetSrB6_B10_Li1();
+  else if (fFilmMaterialName == "SrB6_B10_Li25") filmMat = HexaborideMaterials::GetSrB6_B10_Li25();
+  else if (fFilmMaterialName == "BaB6_B10_Li1")  filmMat = HexaborideMaterials::GetBaB6_B10_Li1();
+  else if (fFilmMaterialName == "BaB6_B10_Li25") filmMat = HexaborideMaterials::GetBaB6_B10_Li25();
   else {
     G4cerr << "Unknown material: " << fFilmMaterialName
            << ". Using CaB6." << G4endl;

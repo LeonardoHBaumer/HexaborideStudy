@@ -1,24 +1,21 @@
 #!/bin/bash
 # Generates thickness-sweep macros for each material and geometry.
 #
-# FilmSlab and FilmOnSi: 30 points from 0.1 to 110 um, 200k events each.
-# PracticalPIN: 16 points from 1 to 10 um, 500k events each (finer
-# sampling around the efficiency peak for the PIN geometry).
-#
 # Usage: bash generate_macros.sh
 
 MACRO_DIR=$(dirname "$(readlink -f "$0")")
 
 EVENTS=200000
 
-THICKNESSES="0.1 0.2 0.3 0.5 0.7 \
-1 1.5 2 2.5 3 3.5 4 \
-5 6 7 8 9 10 \
-12 14 16 18 20 \
-25 30 40 50 70 90 110"
+THICKNESSES="0.1 0.2 0.3 0.5 0.7 1 1.5 2 2.5 3 3.5 4 5 6 7 8 9 10 12 14 16 18 20 25 30 40 50 70 90 110"
+
+MATERIALS_SLAB="CaB6 SrB6 BaB6 CaB6_B10 SrB6_B10 BaB6_B10 CaB6_Li1 CaB6_Li25 SrB6_Li1 SrB6_Li25 BaB6_Li1 BaB6_Li25 CaB6_B10_Li1 CaB6_B10_Li25 SrB6_B10_Li1 SrB6_B10_Li25 BaB6_B10_Li1 BaB6_B10_Li25"
+
+EVENTS_PIN=500000
+THICKNESSES_PIN="1 1.5 2 2.5 3 3.5 4 4.5 5 5.5 6 6.5 7 8 9 10"
 
 for GEOM in FilmSlab FilmOnSi; do
-  for MAT in CaB6 SrB6 BaB6 CaB6_B10 SrB6_B10 BaB6_B10; do
+  for MAT in $MATERIALS_SLAB; do
     OUTFILE="$MACRO_DIR/${MAT}_${GEOM}.mac"
 
     cat > "$OUTFILE" << MACEOF
@@ -50,12 +47,7 @@ MACEOF
   done
 done
 
-# PracticalPIN uses a finer sweep concentrated in the 1-10 um range
-# and higher statistics to resolve the efficiency peak.
-EVENTS_PIN=500000
-THICKNESSES_PIN="1 1.5 2 2.5 3 3.5 4 4.5 5 5.5 6 6.5 7 8 9 10"
-
-for MAT in CaB6 SrB6 BaB6 CaB6_B10 SrB6_B10 BaB6_B10; do
+for MAT in $MATERIALS_SLAB; do
   OUTFILE="$MACRO_DIR/${MAT}_PracticalPIN.mac"
 
   cat > "$OUTFILE" << MACEOF
@@ -85,4 +77,3 @@ MACEOF
   NPOINTS=$(echo $THICKNESSES_PIN | wc -w)
   echo "Wrote $(basename $OUTFILE)  ($NPOINTS thicknesses, $EVENTS_PIN events each)"
 done
-EOF

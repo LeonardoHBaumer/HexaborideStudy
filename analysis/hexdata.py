@@ -27,32 +27,83 @@ COLUMNS = [
     'Gamma478Escaped',   # 15
 ]
 
-MATERIALS     = ['CaB6', 'SrB6', 'BaB6']
-MATERIALS_B10 = ['CaB6_B10', 'SrB6_B10', 'BaB6_B10']
-MATERIALS_ALL = MATERIALS + MATERIALS_B10
+MATERIALS      = ['CaB6', 'SrB6', 'BaB6']
+MATERIALS_B10  = ['CaB6_B10', 'SrB6_B10', 'BaB6_B10']
+MATERIALS_Li1  = ['CaB6_Li1', 'SrB6_Li1', 'BaB6_Li1']
+MATERIALS_Li25 = ['CaB6_Li25', 'SrB6_Li25', 'BaB6_Li25']
+MATERIALS_B10_Li1  = ['CaB6_B10_Li1', 'SrB6_B10_Li1', 'BaB6_B10_Li1']
+MATERIALS_B10_Li25 = ['CaB6_B10_Li25', 'SrB6_B10_Li25', 'BaB6_B10_Li25']
+MATERIALS_ALL  = (MATERIALS + MATERIALS_B10 +
+                  MATERIALS_Li1 + MATERIALS_Li25 +
+                  MATERIALS_B10_Li1 + MATERIALS_B10_Li25)
+
+# Groups for two-figure layout
+NATURAL_MATS = MATERIALS + MATERIALS_Li1 + MATERIALS_Li25
+B10_MATS     = MATERIALS_B10 + MATERIALS_B10_Li1 + MATERIALS_B10_Li25
 
 # Natural boron: solid lines
-COLORS  = {'CaB6':     'tab:green',
-            'SrB6':     'tab:purple',
-            'BaB6':     'tab:orange',
-            'CaB6_B10': 'tab:green',
-            'SrB6_B10': 'tab:purple',
-            'BaB6_B10': 'tab:orange'}
+COLORS = {
+    'CaB6':          'tab:green',
+    'SrB6':          'tab:purple',
+    'BaB6':          'tab:orange',
+    'CaB6_B10':      'tab:green',
+    'SrB6_B10':      'tab:purple',
+    'BaB6_B10':      'tab:orange',
+    'CaB6_Li1':      'tab:green',
+    'SrB6_Li1':      'tab:purple',
+    'BaB6_Li1':      'tab:orange',
+    'CaB6_Li25':     'tab:green',
+    'SrB6_Li25':     'tab:purple',
+    'BaB6_Li25':     'tab:orange',
+    'CaB6_B10_Li1':  'tab:green',
+    'SrB6_B10_Li1':  'tab:purple',
+    'BaB6_B10_Li1':  'tab:orange',
+    'CaB6_B10_Li25': 'tab:green',
+    'SrB6_B10_Li25': 'tab:purple',
+    'BaB6_B10_Li25': 'tab:orange',
+}
 
-MARKERS = {'CaB6':     'o',
-            'SrB6':     's',
-            'BaB6':     '^',
-            'CaB6_B10': 'o',
-            'SrB6_B10': 's',
-            'BaB6_B10': '^'}
+MARKERS = {
+    'CaB6':          'o',
+    'SrB6':          's',
+    'BaB6':          '^',
+    'CaB6_B10':      'o',
+    'SrB6_B10':      's',
+    'BaB6_B10':      '^',
+    'CaB6_Li1':      'o',
+    'SrB6_Li1':      's',
+    'BaB6_Li1':      '^',
+    'CaB6_Li25':     'o',
+    'SrB6_Li25':     's',
+    'BaB6_Li25':     '^',
+    'CaB6_B10_Li1':  'o',
+    'SrB6_B10_Li1':  's',
+    'BaB6_B10_Li1':  '^',
+    'CaB6_B10_Li25': 'o',
+    'SrB6_B10_Li25': 's',
+    'BaB6_B10_Li25': '^',
+}
 
-# Line styles: solid for natural boron, dashed for 100% B-10
-LINESTYLES = {'CaB6':     '-',
-              'SrB6':     '-',
-              'BaB6':     '-',
-              'CaB6_B10': '--',
-              'SrB6_B10': '--',
-              'BaB6_B10': '--'}
+LINESTYLES = {
+    'CaB6':          '-',
+    'SrB6':          '-',
+    'BaB6':          '-',
+    'CaB6_B10':      '-',
+    'SrB6_B10':      '-',
+    'BaB6_B10':      '-',
+    'CaB6_Li1':      ':',
+    'SrB6_Li1':      ':',
+    'BaB6_Li1':      ':',
+    'CaB6_Li25':     '-.',
+    'SrB6_Li25':     '-.',
+    'BaB6_Li25':     '-.',
+    'CaB6_B10_Li1':  ':',
+    'SrB6_B10_Li1':  ':',
+    'BaB6_B10_Li1':  ':',
+    'CaB6_B10_Li25': '-.',
+    'SrB6_B10_Li25': '-.',
+    'BaB6_B10_Li25': '-.',
+}
 
 def parse_thickness(filename):
     """'..._10p0um.csv' -> 10.0"""
