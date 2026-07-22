@@ -1,0 +1,17 @@
+# Step 4 physics sanity check: NaI(Tl) vs CsI(Tl) at 662 keV (Cs-137),
+# 5 cm thickness. CsI(Tl) is denser and higher-Z, so it should show a
+# HIGHER total interaction efficiency and full-energy peak efficiency
+# than NaI(Tl) here -- same trend seen in the Part 1 attenuation table
+# at 2614 keV.
+
+/run/initialize
+
+/detector/setMaterial NaI_Tl
+/detector/setThickness 5 cm
+/gun/energy 662 keV
+/run/beamOn 50000
+
+/detector/setMaterial CsI_Tl
+/detector/setThickness 5 cm
+/gun/energy 662 keV
+/run/beamOn 50000

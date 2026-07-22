@@ -1,0 +1,21 @@
+# Step 2/3 smoke test: geometry + physics + generator only.
+# No scoring yet (Step 4 adds that) -- this just confirms geometry
+# rebuilds cleanly across different materials, thicknesses and gun
+# energies, and that runs complete without crashing.
+
+/run/initialize
+
+/detector/setMaterial NaI_Tl
+/detector/setThickness 1 cm
+/gun/energy 662 keV
+/run/beamOn 10
+
+/detector/setMaterial CLLB
+/detector/setThickness 5 cm
+/gun/energy 2614 keV
+/run/beamOn 10
+
+/detector/setMaterial EJ200
+/detector/setThickness 0.5 cm
+/gun/energy 59.5 keV
+/run/beamOn 10
