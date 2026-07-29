@@ -25,6 +25,8 @@ COLUMNS = [
     'AlphaForward',      # 13
     'Li7Forward',        # 14
     'Gamma478Escaped',   # 15
+    'AlphaThroughStack', # 16  crossed Al anode + p++ into ActiveSi (PracticalPIN only)
+    'Li7ThroughStack',   # 17
 ]
 
 MATERIALS      = ['CaB6', 'SrB6', 'BaB6']

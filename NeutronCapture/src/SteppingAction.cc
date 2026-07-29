@@ -116,5 +116,17 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
     if (isAlpha) fEventAction->AddAlphaToSensor();
     if (isLi7)   fEventAction->AddLi7ToSensor();
   }
+
+  // ---- Crossing p++ -> ActiveSi (PracticalPIN only) ----
+  // Counts products that traversed the full front stack.
+  // GetPppVolume() returns nullptr in FilmSlab and FilmOnSi,
+  // so this block is safely inactive in those geometries.
+  G4LogicalVolume* pppVol      = fDetector->GetPppVolume();
+  G4LogicalVolume* activeSiVol = fDetector->GetActiveSiVolume();
+  if (pppVol && activeSiVol
+      && preVol == pppVol && postVol == activeSiVol) {
+    if (isAlpha) fEventAction->AddAlphaThroughStack();
+    if (isLi7)   fEventAction->AddLi7ThroughStack();
+  }
 }
 

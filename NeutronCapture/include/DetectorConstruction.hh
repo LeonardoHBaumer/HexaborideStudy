@@ -39,6 +39,9 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     G4LogicalVolume* GetFilmVolume()   const { return fFilmLogical; }
     G4LogicalVolume* GetSensorVolume() const { return fSensorLogical; }
     G4LogicalVolume* GetActiveSiVolume()  const { return fActiveSiLogical; }
+    // p++ layer: only defined in PracticalPIN, nullptr in other geometries
+    G4LogicalVolume* GetPppVolume()       const { return fPppLogical; }
+
 
     // Current parameter values
     G4String  GetMaterialName()  const { return fFilmMaterialName; }
@@ -59,6 +62,7 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     G4LogicalVolume* fFilmLogical;
     G4LogicalVolume* fSensorLogical;
     G4LogicalVolume* fActiveSiLogical;
+    G4LogicalVolume* fPppLogical;
 
     // Messenger for runtime parameter changes
     DetectorMessenger* fMessenger;

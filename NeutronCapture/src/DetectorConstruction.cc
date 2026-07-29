@@ -23,6 +23,7 @@ DetectorConstruction::DetectorConstruction()
   fFilmLogical(nullptr),
   fSensorLogical(nullptr),
   fActiveSiLogical(nullptr),
+  fPppLogical(nullptr),
   fMessenger(nullptr)
 {
   HexaborideMaterials::DefineMaterials();
@@ -327,9 +328,9 @@ G4VPhysicalVolume* DetectorConstruction::ConstructPracticalPIN()
   zPos += 0.5*tPpp;
   auto solidPpp = new G4Box("Ppp",
     0.5*worldXY, 0.5*worldXY, 0.5*tPpp);
-  auto logicPpp = new G4LogicalVolume(solidPpp, silicon, "Ppp");
+  fPppLogical = new G4LogicalVolume(solidPpp, silicon, "Ppp");
   new G4PVPlacement(nullptr, G4ThreeVector(0,0,zPos),
-                    logicPpp, "Ppp", logicWorld, false, 0, true);
+                    fPppLogical, "Ppp", logicWorld, false, 0, true);
   zPos += 0.5*tPpp;
 
   // ActiveSi (intrinsic silicon — the scored volume)
@@ -374,7 +375,7 @@ G4VPhysicalVolume* DetectorConstruction::ConstructPracticalPIN()
 
   G4VisAttributes pppVis(G4Colour(0.5, 0.5, 0.8, 0.6));
   pppVis.SetForceSolid(true);
-  logicPpp->SetVisAttributes(pppVis);
+  fPppLogical->SetVisAttributes(pppVis);
 
   G4VisAttributes siVis(G4Colour(0.0, 0.5, 1.0, 0.4));
   siVis.SetForceSolid(true);

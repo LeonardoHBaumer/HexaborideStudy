@@ -58,6 +58,10 @@ class EventAction : public G4UserEventAction
 
     void AddAlphaForward()            { fAlphaForward++; }
     void AddLi7Forward()              { fLi7Forward++; }
+    // Crossed the full front stack (Al anode + p++ Si) into ActiveSi.
+    // Only defined in PracticalPIN geometry.
+    void AddAlphaThroughStack()       { fAlphaThroughStack++; }
+    void AddLi7ThroughStack()         { fLi7ThroughStack++; }
     // Emitted inside the film by the de-excitation of the Li-7 recoil.
     void AddGamma478()                { fGamma478++; }
 
@@ -85,6 +89,9 @@ class EventAction : public G4UserEventAction
 
     G4int    fAlphaForward;
     G4int    fLi7Forward;
+
+    G4int    fAlphaThroughStack;
+    G4int    fLi7ThroughStack;
 
     G4int    fGamma478;
     G4int    fGamma478Escaped;

@@ -20,6 +20,8 @@ EventAction::EventAction()
   fLi7ToSensor(0),
   fAlphaForward(0),
   fLi7Forward(0),
+  fAlphaThroughStack(0),
+  fLi7ThroughStack(0),
   fGamma478(0),
   fGamma478Escaped(0)
 {}
@@ -43,10 +45,12 @@ void EventAction::BeginOfEventAction(const G4Event*)
   fAlphaToSensor = 0;
   fLi7ToSensor   = 0;
 
-  fAlphaForward  = 0;
-  fLi7Forward    = 0;
+  fAlphaForward       = 0;
+  fLi7Forward         = 0;
+  fAlphaThroughStack  = 0;
+  fLi7ThroughStack    = 0;
 
-  fGamma478      = 0;
+  fGamma478           = 0;
   fGamma478Escaped = 0;
 }
 
@@ -82,5 +86,7 @@ void EventAction::EndOfEventAction(const G4Event*)
   analysisManager->FillNtupleIColumn(13, fAlphaForward);
   analysisManager->FillNtupleIColumn(14, fLi7Forward);
   analysisManager->FillNtupleIColumn(15, fGamma478Escaped);
+  analysisManager->FillNtupleIColumn(16, fAlphaThroughStack);
+  analysisManager->FillNtupleIColumn(17, fLi7ThroughStack);
   analysisManager->AddNtupleRow();
 }

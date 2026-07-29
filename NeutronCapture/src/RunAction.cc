@@ -43,6 +43,10 @@ RunAction::RunAction()
   // Capture gamma that left the film without Compton-scattering,
   // i.e. still carrying its full 478 keV at the boundary.
   analysisManager->CreateNtupleIColumn("Gamma478Escaped");    // col 15
+  // Products that traversed the full front stack (Al anode + p++ Si)
+  // and entered the ActiveSi. Only non-zero in PracticalPIN geometry.
+  analysisManager->CreateNtupleIColumn("AlphaThroughStack"); // col 16
+  analysisManager->CreateNtupleIColumn("Li7ThroughStack");   // col 17
   analysisManager->FinishNtuple();
   analysisManager->FinishNtuple();
   analysisManager->FinishNtuple();
