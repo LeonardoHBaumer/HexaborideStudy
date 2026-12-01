@@ -3,6 +3,7 @@
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"
+#include <map>
 
 class G4Event;
 
@@ -69,6 +70,21 @@ class EventAction : public G4UserEventAction
     // the boundary without having Compton-scattered on the way out.
     void AddGamma478Escaped()         { fGamma478Escaped++; }
 
+    // Bookkeeping of the 478 keV gammas that were COUNTED at creation.
+    // The map value is true once that gamma has interacted in the film.
+    void RegisterGamma478(G4int trackID)  { fGamma478Tracks[trackID] = false; }
+    G4bool IsGamma478(G4int trackID) const
+      { return fGamma478Tracks.count(trackID) > 0; }
+    // Counts each registered gamma at most once, however many times it
+    // interacts (a Compton-scattered gamma keeps its track ID).
+    void MarkGamma478Interacted(G4int trackID) {
+      auto it = fGamma478Tracks.find(trackID);
+      if (it != fGamma478Tracks.end() && !it->second) {
+        it->second = true;
+        fGamma478Interacted++;
+      }
+    }
+
   private:
     G4double fFilmEdep;
     G4double fSensorEdep;
@@ -95,6 +111,8 @@ class EventAction : public G4UserEventAction
 
     G4int    fGamma478;
     G4int    fGamma478Escaped;
+    G4int    fGamma478Interacted;
+    std::map<G4int, G4bool> fGamma478Tracks;
 };
 
 #endif

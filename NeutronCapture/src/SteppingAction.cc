@@ -69,24 +69,38 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   // ---- 478 keV capture gamma ----
   const G4bool isGamma = (particleName == "gamma");
 
-  // Emission: counted on the gamma's first step, while it still carries
-  // the full de-excitation energy.
+  // Emission: counted on the gamma's first step, using the energy at the
+  // PRE-step point, i.e. the energy it was born with. (The old code read
+  // track->GetKineticEnergy(), which Geant4 returns AFTER the step: a gamma
+  // that interacted during its first step was then lost from the count.)
   if (isGamma && preVol == filmVol
       && track->GetParentID() > 0
       && track->GetCurrentStepNumber() == 1) {
-    G4double ekin = track->GetKineticEnergy();
+    G4double ekin0 = step->GetPreStepPoint()->GetKineticEnergy();
     // Window is +-15 keV, not tighter: the Li-7 recoil emits the gamma
     // in flight, so Doppler shift spreads the line by several keV.
-    if (std::abs(ekin - 477.6*keV) < 15.*keV) {
+    if (std::abs(ekin0 - 477.6*keV) < 15.*keV) {
       fEventAction->AddGamma478();
+      fEventAction->RegisterGamma478(track->GetTrackID());
     }
   }
 
-  // Escape: the gamma crosses out of the film still inside the 478 keV
-  // window, meaning it did not Compton-scatter on the way out. Energy is
-  // read at the post-step point, i.e. at the boundary itself.
-  if (isGamma && track->GetParentID() > 0
-      && preVol == filmVol && postVol != filmVol) {
+  // Interaction: a counted gamma, while inside the film, whose step ends
+  // in any process other than Transportation (photoelectric, Compton,
+  // Rayleigh, conversion). Each gamma is counted at most once.
+  const G4bool counted = isGamma && fEventAction->IsGamma478(track->GetTrackID());
+  if (counted && preVol == filmVol) {
+    const G4VProcess* gproc = step->GetPostStepPoint()->GetProcessDefinedStep();
+    if (gproc && gproc->GetProcessName() != "Transportation"
+              && gproc->GetProcessName() != "CoupledTransportation") {
+      fEventAction->MarkGamma478Interacted(track->GetTrackID());
+    }
+  }
+
+  // Escape: a counted gamma crosses out of the film still inside the
+  // 478 keV window. The rule is applied only to counted gammas, so that
+  // numerator and denominator refer to the same population.
+  if (counted && preVol == filmVol && postVol != filmVol) {
     G4double ekinOut = step->GetPostStepPoint()->GetKineticEnergy();
     if (std::abs(ekinOut - 477.6*keV) < 15.*keV) {
       fEventAction->AddGamma478Escaped();

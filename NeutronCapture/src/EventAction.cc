@@ -23,7 +23,8 @@ EventAction::EventAction()
   fAlphaThroughStack(0),
   fLi7ThroughStack(0),
   fGamma478(0),
-  fGamma478Escaped(0)
+  fGamma478Escaped(0),
+  fGamma478Interacted(0)
 {}
 
 void EventAction::BeginOfEventAction(const G4Event*)
@@ -52,6 +53,8 @@ void EventAction::BeginOfEventAction(const G4Event*)
 
   fGamma478           = 0;
   fGamma478Escaped = 0;
+  fGamma478Interacted = 0;
+  fGamma478Tracks.clear();
 }
 
 void EventAction::EndOfEventAction(const G4Event*)
@@ -88,5 +91,6 @@ void EventAction::EndOfEventAction(const G4Event*)
   analysisManager->FillNtupleIColumn(15, fGamma478Escaped);
   analysisManager->FillNtupleIColumn(16, fAlphaThroughStack);
   analysisManager->FillNtupleIColumn(17, fLi7ThroughStack);
+  analysisManager->FillNtupleIColumn(18, fGamma478Interacted);
   analysisManager->AddNtupleRow();
 }

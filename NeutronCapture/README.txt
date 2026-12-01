@@ -298,7 +298,7 @@ a single macro with no recompilation. See src/DetectorMessenger.cc.
 OUTPUT COLUMNS
 --------------------------------------------------------------------------------
 
-One CSV row per event, 16 columns:
+One CSV row per event, 19 columns:
 
      0  FilmEdep_keV         Total energy deposited in the film
      1  SensorEdep_keV       Energy deposited in the Si sensor
@@ -316,6 +316,19 @@ One CSV row per event, 16 columns:
     13  AlphaForward         Alphas that left through the +Z face
     14  Li7Forward           Li-7 that left through the +Z face
     15  Gamma478Escaped      478 keV gammas that left the film unscattered
+                             (applied only to gammas counted in column 8)
+    16  AlphaThroughStack    Alphas that crossed the front stack into ActiveSi
+                             (PracticalPIN only)
+    17  Li7ThroughStack      Li-7 that crossed the front stack into ActiveSi
+                             (PracticalPIN only)
+    18  Gamma478Interacted   Counted 478 keV gammas that interacted at least once
+                             inside the film (any step ending in a process other
+                             than Transportation, Rayleigh included)
+
+Column 8 counts the gamma at birth, using its energy at the pre-step point of
+its first step, so gammas that interact in that step are included. CSVs
+produced before this fix (18 columns) used the post-step energy and lost
+those gammas: their Gamma478 and Gamma478Escaped columns are not comparable.
 
 The following identity must hold for every run:
 

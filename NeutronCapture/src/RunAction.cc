@@ -47,6 +47,9 @@ RunAction::RunAction()
   // and entered the ActiveSi. Only non-zero in PracticalPIN geometry.
   analysisManager->CreateNtupleIColumn("AlphaThroughStack"); // col 16
   analysisManager->CreateNtupleIColumn("Li7ThroughStack");   // col 17
+  // 478 keV gammas (counted at creation) that interacted at least once
+  // inside the film (any post-step process other than Transportation).
+  analysisManager->CreateNtupleIColumn("Gamma478Interacted"); // col 18
   analysisManager->FinishNtuple();
   analysisManager->FinishNtuple();
   analysisManager->FinishNtuple();

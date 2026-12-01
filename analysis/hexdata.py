@@ -27,6 +27,8 @@ COLUMNS = [
     'Gamma478Escaped',   # 15
     'AlphaThroughStack', # 16  crossed Al anode + p++ into ActiveSi (PracticalPIN only)
     'Li7ThroughStack',   # 17
+    'Gamma478Interacted',# 18  counted 478 keV gammas that interacted in the film
+                         #     (absent in CSVs from before the gamma-counting fix)
 ]
 
 MATERIALS      = ['CaB6', 'SrB6', 'BaB6']
