@@ -5,8 +5,8 @@ Reads the per-event CSVs (19 columns, produced with the gamma-counting fix:
 emission counted from the energy at birth, column 18 = Gamma478Interacted).
 
   a) 478 keV gammas emitted per capture vs film thickness (undoped films)
-  b) fraction of the emitted gammas that interact inside the film, with a
-     Compton-only (Klein-Nishina) reference curve
+  b) fraction of the emitted gammas that interact inside the film, with the
+     prediction from NIST XCOM total attenuation (coherent scattering included)
   c) emitted gammas per capture vs Li content (Li-6(n,t)alpha emits none)
 
 Old 18-column CSVs (before the fix) are refused: their Gamma478 column is not
@@ -36,41 +36,41 @@ def extract(df):
     }
 
 
-# ---- Compton-only reference (Klein-Nishina) --------------------------------
-# Probability that an isotropic 477.6 keV gamma born at a uniform depth in a
-# 1 x 1 cm film (source on the central axis) interacts before leaving it,
-# using only Compton scattering. It ignores photoelectric absorption and
-# coherent scattering, so the simulation is expected to lie above it.
-NA, RE, MEC2, E_GAMMA = 6.02214e23, 2.8179403e-13, 510.999, 477.6   # cm, keV
+# ---- XCOM reference ---------------------------------------------------------
+# Probability that an isotropic 477.6 keV gamma, born where the neutron was
+# captured, interacts (any process, coherent scattering included) before
+# leaving a 1 x 1 cm film. Geometry: source on the central axis, capture depth
+# distributed as exp(-Sigma z) with Sigma = n(B-10) * sigma_eff.
+#
+# Total attenuation (with coherent scattering) at 0.4776 MeV, from NIST XCOM
+# (NIST Standard Reference Database 8, physics.nist.gov/PhysRefData/Xcom),
+# natural composition, queried 2026-12-01:
+#     CaB6 0.08532 cm2/g   SrB6 0.08492 cm2/g   BaB6 0.09694 cm2/g
+NA = 6.02214e23
 M_B_NAT = 10.811
-FILM = {  # name: (density g/cm3 [HexaborideMaterials.cc], molar mass, Z per formula unit)
-    'CaB6': (2.44, 40.078 + 6 * M_B_NAT, 20 + 30),
-    'SrB6': (3.42, 87.62 + 6 * M_B_NAT, 38 + 30),
-    'BaB6': (4.28, 137.327 + 6 * M_B_NAT, 56 + 30),
+F_B10 = 0.199                 # natural abundance of B-10
+SIGMA_EFF = 3869e-24          # cm2, pooled fit to these sweeps (not a library value)
+FILM = {  # name: (density g/cm3 [HexaborideMaterials.cc], molar mass, XCOM mu/rho cm2/g)
+    'CaB6': (2.44, 40.078 + 6 * M_B_NAT, 0.08532),
+    'SrB6': (3.42, 87.62 + 6 * M_B_NAT, 0.08492),
+    'BaB6': (4.28, 137.327 + 6 * M_B_NAT, 0.09694),
 }
 
 
-def sigma_kn(e_kev):
-    k = e_kev / MEC2
-    t1 = (1 + k) / k**2 * (2 * (1 + k) / (1 + 2 * k) - np.log(1 + 2 * k) / k)
-    t2 = np.log(1 + 2 * k) / (2 * k)
-    t3 = -(1 + 3 * k) / (1 + 2 * k)**2
-    return 2 * np.pi * RE**2 * (t1 + t2 + t3)          # cm2 per electron
-
-
-def kn_interaction_percent(mat, thicknesses_um, n=1_000_000, seed=1):
+def xcom_interaction_percent(mat, thicknesses_um, n=2_000_000, seed=1):
     rng = np.random.default_rng(seed)
-    rho, molar, z = FILM[mat]
-    mu = rho * NA / molar * z * sigma_kn(E_GAMMA)       # 1/cm
+    rho, molar, mu_rho = FILM[mat]
+    mu = rho * mu_rho                                    # 1/cm
+    sig = F_B10 * 6 * rho * NA / molar * SIGMA_EFF       # 1/cm, neutron removal
     u = rng.uniform(-1, 1, n)
     phi = rng.uniform(0, 2 * np.pi, n)
     s = np.sqrt(1 - u**2)
     dx, dy, dz = s * np.cos(phi), s * np.sin(phi), u
-    zr = rng.uniform(0, 1, n)
+    ur = rng.uniform(0, 1, n)
     out = []
     for t in thicknesses_um:
         tc = t * 1e-4
-        zz = zr * tc
+        zz = -np.log(1 - ur * (1 - np.exp(-sig * tc))) / sig
         with np.errstate(divide='ignore'):
             lz = np.where(dz > 0, (tc - zz) / dz, np.where(dz < 0, zz / -dz, np.inf))
             lx = np.where(dx != 0, 0.5 / np.abs(dx), np.inf)
@@ -120,8 +120,8 @@ for mat in MATERIALS:
     e = np.sqrt(q * (1 - q) / d['emit'][keep])
     ax.errorbar(d['t'][keep], 100 * q, yerr=100 * e, marker=MARKERS[mat],
                 color=COLORS[mat], linestyle='none', markersize=4, capsize=2, label=mat)
-    ax.plot(tg, kn_interaction_percent(mat, tg), color=COLORS[mat], ls='--', lw=1)
-ax.plot([], [], color='0.3', ls='--', label='Compton only (Klein-Nishina)')
+    ax.plot(tg, xcom_interaction_percent(mat, tg), color=COLORS[mat], ls='--', lw=1)
+ax.plot([], [], color='0.3', ls='--', label='XCOM total attenuation')
 ax.set_xscale('log')
 ax.set_xlabel('Film thickness (µm)')
 ax.set_ylabel('Emitted gammas that interact in the film (%)')
