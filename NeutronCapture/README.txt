@@ -565,8 +565,11 @@ For CaB6 natural boron (Sigma = 64.2 cm^-1):
 
 Agreement across three orders of magnitude in thickness.
 
-A fit of sigma_eff to the sweeps gives 3869 +- 1.5 b (chi2/ndf = 158/179);
-3840 b gives chi2 = 518. The 3840 b value has no refereed citation yet.
+A fit of sigma_eff to the natural-boron undoped sweeps (CaB6, SrB6, BaB6;
+90 points) gives 3869 +- 3 b (chi2/ndf = 80.6/89); 3840 b gives chi2 = 177.
+Adding the three undoped 100% B-10 materials gives the same value,
+3869.0 +- 1.5 b (chi2/ndf = 158/179). The 3840 b value has no refereed
+citation yet.
 
 Internal consistency checks (all built into analysis scripts):
 
