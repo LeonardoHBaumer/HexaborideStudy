@@ -81,8 +81,8 @@ The undoped densities in HexaborideMaterials.cc are Materials Project
 (mp-865) was not checked (the page could not be retrieved). Materials Project
 states that its calculated densities are typically underestimated because
 computed cell volumes are overestimated by ~3% (+-6%). Li-doped densities are
-calculated assuming constant unit-cell volume (exception: BaB6_Li1 and
-BaB6_Li25, see KNOWN ISSUE below).
+calculated assuming constant unit-cell volume (rho_doped = rho_undoped x
+M_doped / M_undoped; the Ba values were corrected on 2026-12-02, see below).
 
     Material        Density (g/cm3)   n(B-10) (cm^-3)   Notes
     CaB6            2.4400            1.672e22      natural B
@@ -95,8 +95,8 @@ BaB6_Li25, see KNOWN ISSUE below).
     CaB6_Li25       2.4690            1.672e22      natural B, 2.5 at% Li
     SrB6_Li1        3.4310            1.613e22      natural B, 1.0 at% Li
     SrB6_Li25       3.4490            1.613e22      natural B, 2.5 at% Li
-    BaB6_Li1        4.2720            1.516e22      natural B, 1.0 at% Li
-    BaB6_Li25       4.2880            1.516e22      natural B, 2.5 at% Li
+    BaB6_Li1        4.2904            1.522e22      natural B, 1.0 at% Li
+    BaB6_Li25       4.3064            1.522e22      natural B, 2.5 at% Li
     CaB6_B10_Li1    2.3401            8.401e22      100% B-10, 1.0 at% Li
     CaB6_B10_Li25   2.3576            8.401e22      100% B-10, 2.5 at% Li
     SrB6_B10_Li1    3.3236            8.104e22      100% B-10, 1.0 at% Li
@@ -118,14 +118,14 @@ BaB6_B10_Li1 (0.478 g/mol instead of the 0.491 g/mol used for natural boron).
 All 27 _B10 macros were re-run (684 points, same numbers of events as the
 natural-boron sweeps, 19-column CSVs with the corrected gamma counting).
 
-KNOWN ISSUE (natural boron, not corrected): the densities of BaB6_Li1 (4.272)
-and BaB6_Li25 (4.288) are about 0.4% below the constant-volume values
-(4.290 and 4.306 g/cm3). The Ca and Sr Li-doped densities follow the rule to
-0.03% or better. The pooled capture ratio doped/undoped (FilmSlab, all
-thicknesses) is 1.0024 and 1.0041 (Ca), 1.0027 and 1.0044 (Sr), but 0.9980
-and 0.9994 (Ba) for 1.0 and 2.5 at% Li, each +-0.002; the Ba shortfall is
-consistent with the density. Take this into account when reading the Li-doping
-results for BaB6.
+CORRECTION OF THE BaB6 Li-DOPED DENSITIES (2026-12-02): BaB6_Li1 and BaB6_Li25
+had been built with 4.272 and 4.288 g/cm3, about 0.4% below the constant-volume
+values (4.2904 and 4.3064 g/cm3); the Ca and Sr Li-doped densities already
+followed the rule to 0.03% or better. The two materials were corrected and
+their 6 macros re-run (152 points). The pooled capture ratio doped/undoped
+(FilmSlab, all thicknesses) for BaB6 changed from 0.9980 and 0.9994 to 1.0010
+and 1.0023 (+-0.0016), now in line with Ca (1.0018, 1.0035) and Sr (1.0021,
+1.0038) and with the analytic expectation (+0.10% and +0.27%).
 
 LITHIUM DOPING MODEL
 
@@ -147,26 +147,26 @@ film falls into OtherFilmEdep (see LIMITATIONS).
 KEY FINDING ON LITHIUM DOPING
 
 At 1.0-2.5 at% natural Li the capture probability changes by <= 0.4%, as an
-analytic model with Li-6 (940 b) and the Geant4 densities predicts. B-10
-dilution is NOT the cause of the lower efficiency. The deficit appears AFTER
-the capture. At 2.5 at% Li, natural boron, pooled over thickness (mean of
-the three cations, each relative to its undoped film):
+analytic model with Li-6 (940 b) and the Geant4 densities predicts (+0.10% and
++0.27%). B-10 dilution is NOT the cause of the lower efficiency. The deficit
+appears AFTER the capture. At 2.5 at% Li, natural boron, pooled over thickness
+(inverse-variance mean of the three cations, each relative to its undoped
+film):
 
-    per incident neutron:  capture +0.21 +- 0.09%
-                           ideal readout -0.62 +- 0.43%
-                           PIN (> 100 keV) -1.15 +- 0.36%
-    per capture:           ideal readout -0.82 +- 0.44%
-                           PIN -1.35 +- 0.37%
+    per incident neutron:  capture +0.32 +- 0.09%
+                           ideal readout -0.66 +- 0.43%
+                           PIN (> 100 keV) -1.11 +- 0.36%
+    per capture:           ideal readout -0.98 +- 0.44%
+                           PIN -1.43 +- 0.37%
 
-At 1.0 at% the PIN is lower by 1.06% per incident neutron, so no clear dose
+At 1.0 at% the PIN is lower by 1.01% per incident neutron, so no clear dose
 dependence appears between 1.0 and 2.5 at% within the errors. The effective
-alpha escape range is 1.1-2.3% shorter at 2.5 at% (each value +-1%). About 6x
+alpha escape range is 1.8-2.2% shorter at 2.5 at% (each value +-1%). About 6x
 (PIN) to 8x (readout) more events would be needed for +-0.15%. Li-6 captures
-also emit no Li-7 and no
-478 keV gamma (0.9973 Li-7 per capture at 2.5 at%, measured at 30 um; 0.934
-gamma per capture instead of 0.937). Compare variants with curves pooled over
-thickness: single-thickness values at 3 um carry 2-3% noise in natural boron.
-Li doping is not an effective lever for improving neutron detection
+also emit no Li-7 and no 478 keV gamma (0.9972 Li-7 per capture at 2.5 at%;
+0.934 gamma per capture instead of 0.937). Compare variants with curves pooled
+over thickness: single-thickness values at 3 um carry 2-3% noise in natural
+boron. Li doping is not an effective lever for improving neutron detection
 efficiency in hexaborides.
 
 To add a new material, edit materials/HexaborideMaterials.cc. It is the
@@ -554,7 +554,7 @@ the products and ~0.875 of those survive the 100 keV threshold.
 The simulated interaction agrees with the NIST XCOM total attenuation
 (coherent scattering included) within 2% in the attenuation coefficient
 (scale factors 0.980, 1.005, 1.015). The film is practically transparent to
-the capture gamma, but not exactly: 99.4%, 99.2% and 98.9% of the emitted
+the capture gamma, but not exactly: 99.4%, 99.1% and 98.8% of the emitted
 gammas leave a 110 um film without interacting.
 
 Triggers with no ion crossing the front stack in PracticalPIN (threshold
