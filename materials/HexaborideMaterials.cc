@@ -71,7 +71,7 @@ void HexaborideMaterials::DefineMaterials()
 
   // ============================================================
   // UNDOPED HEXABORIDES — NATURAL BORON
-  // Densities: measured values for laboratory samples.
+  // Densities: Materials Project (calculated) values; see README.txt.
   // ============================================================
   fCaB6 = new G4Material("CaB6", 2.44*g/cm3, 2);
   fCaB6->AddElement(elCa, 1);
@@ -87,16 +87,22 @@ void HexaborideMaterials::DefineMaterials()
 
   // ============================================================
   // UNDOPED HEXABORIDES — 100% B-10
+  // Same unit-cell volume as the natural-boron compound: only the mass of
+  // the formula unit changes (6 x 10.013 instead of 6 x 10.811 g/mol), so
+  // rho(B-10) = rho(natural) x M(B-10) / M(natural).
   // ============================================================
-  fCaB6_B10 = new G4Material("CaB6_B10", 2.44*g/cm3, 2);
+  // CaB6_B10: 2.44 x 100.156 / 104.944 = 2.3287 g/cm3
+  fCaB6_B10 = new G4Material("CaB6_B10", 2.3287*g/cm3, 2);
   fCaB6_B10->AddElement(elCa, 1);
   fCaB6_B10->AddElement(elBoron_B10, 6);
 
-  fSrB6_B10 = new G4Material("SrB6_B10", 3.42*g/cm3, 2);
+  // SrB6_B10: 3.42 x 147.698 / 152.486 = 3.3126 g/cm3
+  fSrB6_B10 = new G4Material("SrB6_B10", 3.3126*g/cm3, 2);
   fSrB6_B10->AddElement(elSr, 1);
   fSrB6_B10->AddElement(elBoron_B10, 6);
 
-  fBaB6_B10 = new G4Material("BaB6_B10", 4.28*g/cm3, 2);
+  // BaB6_B10: 4.28 x 197.405 / 202.193 = 4.1786 g/cm3
+  fBaB6_B10 = new G4Material("BaB6_B10", 4.1786*g/cm3, 2);
   fBaB6_B10->AddElement(elBa, 1);
   fBaB6_B10->AddElement(elBoron_B10, 6);
 
@@ -146,41 +152,43 @@ void HexaborideMaterials::DefineMaterials()
 
   // ============================================================
   // LI-DOPED HEXABORIDES — 100% B-10
-  // M(B-10) = 10.013 g/mol
+  // M(B-10) = 10.013 g/mol. Li mass per MB6: 0.491 g/mol (1.0 at%) and
+  // 1.245 g/mol (2.5 at%), the same values as for natural boron.
+  // Density at constant unit-cell volume of the natural undoped compound:
+  //   rho = rho_undoped(natural) x M(B-10 doped) / M(natural undoped).
   // ============================================================
+  // CaB6_B10_Li1: M = 40.078 + 60.078 + 0.491 = 100.647 g/mol; rho = 2.44 x 100.647 / 104.944
+  fCaB6_B10_Li1 = new G4Material("CaB6_B10_Li1", 2.3401*g/cm3, 3);
+  fCaB6_B10_Li1->AddElement(elCa,         40.078/100.647);
+  fCaB6_B10_Li1->AddElement(elBoron_B10,   60.078/100.647);
+  fCaB6_B10_Li1->AddElement(elLi,           0.491/100.647);
 
-  // CaB6_B10_Li1: M = 40.078 + 6*10.013 + 0.07071*6.941 = 100.634 g/mol
-  fCaB6_B10_Li1 = new G4Material("CaB6_B10_Li1", 2.451*g/cm3, 3);
-  fCaB6_B10_Li1->AddElement(elCa,        40.078/100.634);
-  fCaB6_B10_Li1->AddElement(elBoron_B10,  60.078/100.634);
-  fCaB6_B10_Li1->AddElement(elLi,          0.478/100.634);
+  // CaB6_B10_Li25: M = 40.078 + 60.078 + 1.245 = 101.401 g/mol; rho = 2.44 x 101.401 / 104.944
+  fCaB6_B10_Li25 = new G4Material("CaB6_B10_Li25", 2.3576*g/cm3, 3);
+  fCaB6_B10_Li25->AddElement(elCa,         40.078/101.401);
+  fCaB6_B10_Li25->AddElement(elBoron_B10,   60.078/101.401);
+  fCaB6_B10_Li25->AddElement(elLi,           1.245/101.401);
 
-  // CaB6_B10_Li25: M = 40.078 + 60.078 + 0.17949*6.941 = 101.401 g/mol
-  fCaB6_B10_Li25 = new G4Material("CaB6_B10_Li25", 2.469*g/cm3, 3);
-  fCaB6_B10_Li25->AddElement(elCa,        40.078/101.401);
-  fCaB6_B10_Li25->AddElement(elBoron_B10,  60.078/101.401);
-  fCaB6_B10_Li25->AddElement(elLi,          1.245/101.401);
+  // SrB6_B10_Li1: M = 87.620 + 60.078 + 0.491 = 148.189 g/mol; rho = 3.42 x 148.189 / 152.486
+  fSrB6_B10_Li1 = new G4Material("SrB6_B10_Li1", 3.3236*g/cm3, 3);
+  fSrB6_B10_Li1->AddElement(elSr,         87.620/148.189);
+  fSrB6_B10_Li1->AddElement(elBoron_B10,   60.078/148.189);
+  fSrB6_B10_Li1->AddElement(elLi,           0.491/148.189);
 
-  // SrB6_B10_Li1: M = 87.620 + 60.078 + 0.478 = 148.176 g/mol
-  fSrB6_B10_Li1 = new G4Material("SrB6_B10_Li1", 3.431*g/cm3, 3);
-  fSrB6_B10_Li1->AddElement(elSr,         87.620/148.176);
-  fSrB6_B10_Li1->AddElement(elBoron_B10,   60.078/148.176);
-  fSrB6_B10_Li1->AddElement(elLi,           0.478/148.176);
-
-  // SrB6_B10_Li25: M = 87.620 + 60.078 + 1.245 = 148.943 g/mol
-  fSrB6_B10_Li25 = new G4Material("SrB6_B10_Li25", 3.449*g/cm3, 3);
+  // SrB6_B10_Li25: M = 87.620 + 60.078 + 1.245 = 148.943 g/mol; rho = 3.42 x 148.943 / 152.486
+  fSrB6_B10_Li25 = new G4Material("SrB6_B10_Li25", 3.3405*g/cm3, 3);
   fSrB6_B10_Li25->AddElement(elSr,         87.620/148.943);
   fSrB6_B10_Li25->AddElement(elBoron_B10,   60.078/148.943);
   fSrB6_B10_Li25->AddElement(elLi,           1.245/148.943);
 
-  // BaB6_B10_Li1: M = 137.327 + 60.078 + 0.478 = 197.883 g/mol
-  fBaB6_B10_Li1 = new G4Material("BaB6_B10_Li1", 4.272*g/cm3, 3);
-  fBaB6_B10_Li1->AddElement(elBa,         137.327/197.883);
-  fBaB6_B10_Li1->AddElement(elBoron_B10,   60.078/197.883);
-  fBaB6_B10_Li1->AddElement(elLi,           0.478/197.883);
+  // BaB6_B10_Li1: M = 137.327 + 60.078 + 0.491 = 197.896 g/mol; rho = 4.28 x 197.896 / 202.193
+  fBaB6_B10_Li1 = new G4Material("BaB6_B10_Li1", 4.1890*g/cm3, 3);
+  fBaB6_B10_Li1->AddElement(elBa,         137.327/197.896);
+  fBaB6_B10_Li1->AddElement(elBoron_B10,   60.078/197.896);
+  fBaB6_B10_Li1->AddElement(elLi,           0.491/197.896);
 
-  // BaB6_B10_Li25: M = 137.327 + 60.078 + 1.245 = 198.650 g/mol
-  fBaB6_B10_Li25 = new G4Material("BaB6_B10_Li25", 4.288*g/cm3, 3);
+  // BaB6_B10_Li25: M = 137.327 + 60.078 + 1.245 = 198.650 g/mol; rho = 4.28 x 198.650 / 202.193
+  fBaB6_B10_Li25 = new G4Material("BaB6_B10_Li25", 4.2050*g/cm3, 3);
   fBaB6_B10_Li25->AddElement(elBa,         137.327/198.650);
   fBaB6_B10_Li25->AddElement(elBoron_B10,   60.078/198.650);
   fBaB6_B10_Li25->AddElement(elLi,           1.245/198.650);

@@ -81,37 +81,51 @@ The undoped densities in HexaborideMaterials.cc are Materials Project
 (mp-865) was not checked (the page could not be retrieved). Materials Project
 states that its calculated densities are typically underestimated because
 computed cell volumes are overestimated by ~3% (+-6%). Li-doped densities are
-calculated assuming constant unit-cell volume.
+calculated assuming constant unit-cell volume (exception: BaB6_Li1 and
+BaB6_Li25, see KNOWN ISSUE below).
 
     Material        Density (g/cm3)   n(B-10) (cm^-3)   Notes
-    CaB6            2.440             1.67e22            natural B
-    SrB6            3.420             1.61e22            natural B
-    BaB6            4.280             1.52e22            natural B
-    CaB6_B10        2.440             8.39e22            100% B-10
-    SrB6_B10        3.420             8.06e22            100% B-10
-    BaB6_B10        4.280             7.62e22            100% B-10
-    CaB6_Li1        2.451             1.66e22            natural B, 1.0 at% Li
-    CaB6_Li25       2.469             1.64e22            natural B, 2.5 at% Li
-    SrB6_Li1        3.431             1.60e22            natural B, 1.0 at% Li
-    SrB6_Li25       3.449             1.58e22            natural B, 2.5 at% Li
-    BaB6_Li1        4.272             1.51e22            natural B, 1.0 at% Li
-    BaB6_Li25       4.288             1.49e22            natural B, 2.5 at% Li
-    CaB6_B10_Li1    2.451             8.32e22            100% B-10, 1.0 at% Li
-    CaB6_B10_Li25   2.469             8.21e22            100% B-10, 2.5 at% Li
-    SrB6_B10_Li1    3.431             8.00e22            100% B-10, 1.0 at% Li
-    SrB6_B10_Li25   3.449             7.90e22            100% B-10, 2.5 at% Li
-    BaB6_B10_Li1    4.272             7.57e22            100% B-10, 1.0 at% Li
-    BaB6_B10_Li25   4.288             7.48e22            100% B-10, 2.5 at% Li
+    CaB6            2.4400            1.672e22      natural B
+    SrB6            3.4200            1.613e22      natural B
+    BaB6            4.2800            1.522e22      natural B
+    CaB6_B10        2.3287            8.401e22      100% B-10
+    SrB6_B10        3.3126            8.104e22      100% B-10
+    BaB6_B10        4.1786            7.648e22      100% B-10
+    CaB6_Li1        2.4510            1.672e22      natural B, 1.0 at% Li
+    CaB6_Li25       2.4690            1.672e22      natural B, 2.5 at% Li
+    SrB6_Li1        3.4310            1.613e22      natural B, 1.0 at% Li
+    SrB6_Li25       3.4490            1.613e22      natural B, 2.5 at% Li
+    BaB6_Li1        4.2720            1.516e22      natural B, 1.0 at% Li
+    BaB6_Li25       4.2880            1.516e22      natural B, 2.5 at% Li
+    CaB6_B10_Li1    2.3401            8.401e22      100% B-10, 1.0 at% Li
+    CaB6_B10_Li25   2.3576            8.401e22      100% B-10, 2.5 at% Li
+    SrB6_B10_Li1    3.3236            8.104e22      100% B-10, 1.0 at% Li
+    SrB6_B10_Li25   3.3405            8.104e22      100% B-10, 2.5 at% Li
+    BaB6_B10_Li1    4.1890            7.648e22      100% B-10, 1.0 at% Li
+    BaB6_B10_Li25   4.2050            7.649e22      100% B-10, 2.5 at% Li
 
-NOTE ON THE 100% B-10 DENSITIES (open issue, 2026-12)
+DENSITIES OF THE 100% B-10 MATERIALS (corrected 2026-12-02)
 
-The code builds the _B10 materials with the SAME mass density as the natural
-boron ones (2.44, 3.42, 4.28 g/cm3). The n(B-10) column above for those rows
-corresponds to a constant unit-cell volume (CaB6_B10 2.329, SrB6_B10 3.313,
-BaB6_B10 4.179 g/cm3), not to what is simulated. With the densities actually
-used, n(B-10) is higher by 4.8% (Ca), 3.2% (Sr) and 2.4% (Ba), and the capture
-at 3 um is overestimated by about 4.5%, 3.1% and 2.3%. The 100% B-10 results
-are not used in the paper.
+The _B10 materials keep the unit-cell volume of the natural-boron compound;
+only the mass of the formula unit changes (6 x 10.013 instead of 6 x 10.811
+g/mol): rho(B-10) = rho(natural) x M(B-10) / M(natural). This gives
+CaB6_B10 2.3287, SrB6_B10 3.3126 and BaB6_B10 4.1786 g/cm3 (Li-doped values in
+the table above). Until commit 26320a3 these materials were built with the
+natural-boron densities (2.44, 3.42, 4.28), which overestimated n(B-10) by
+4.8%, 3.2% and 2.4% and the capture at 3 um by 4.5%, 3.1% and 2.3%. The same
+edit fixes a typo in the Li mass of CaB6_B10_Li1, SrB6_B10_Li1 and
+BaB6_B10_Li1 (0.478 g/mol instead of the 0.491 g/mol used for natural boron).
+All 27 _B10 macros were re-run (684 points, same numbers of events as the
+natural-boron sweeps, 19-column CSVs with the corrected gamma counting).
+
+KNOWN ISSUE (natural boron, not corrected): the densities of BaB6_Li1 (4.272)
+and BaB6_Li25 (4.288) are about 0.4% below the constant-volume values
+(4.290 and 4.306 g/cm3). The Ca and Sr Li-doped densities follow the rule to
+0.03% or better. The pooled capture ratio doped/undoped (FilmSlab, all
+thicknesses) is 1.0024 and 1.0041 (Ca), 1.0027 and 1.0044 (Sr), but 0.9980
+and 0.9994 (Ba) for 1.0 and 2.5 at% Li, each +-0.002; the Ba shortfall is
+consistent with the density. Take this into account when reading the Li-doping
+results for BaB6.
 
 LITHIUM DOPING MODEL
 
@@ -498,12 +512,12 @@ All results: natural boron unless noted. 200,000 events per point
 
 CAPTURE AT 3 um (FilmSlab):
 
-    CaB6: 1.936%    CaB6_B10: 9.79%
-    SrB6: 1.873%    SrB6_B10: 9.33%
-    BaB6: 1.751%    BaB6_B10: 8.75%
+    CaB6: 1.936%    CaB6_B10: 9.35%
+    SrB6: 1.873%    SrB6_B10: 9.05%
+    BaB6: 1.751%    BaB6_B10: 8.55%
 
-The _B10 values are overestimated by about 2.3-4.5% (see the note on the
-100% B-10 densities under MATERIALS).
+The _B10 values use the corrected densities (see DENSITIES OF THE 100% B-10
+MATERIALS); the statistical error of each is +-0.07%.
 
 Li doping changes capture by <= 0.4% (CaB6_Li1: 1.919%, CaB6_Li25: 1.923%),
 within the +-1.6% noise of a single 3 um point; see KEY FINDING ON LITHIUM
@@ -511,9 +525,9 @@ DOPING.
 
 PRODUCTS REACHING IDEAL READOUT AT 3 um (FilmOnSi):
 
-    CaB6: 0.881%    CaB6_B10: 4.021%
-    SrB6: 0.812%    SrB6_B10: 3.732%
-    BaB6: 0.712%    BaB6_B10: 3.435%
+    CaB6: 0.881%    CaB6_B10: 3.962%
+    SrB6: 0.812%    SrB6_B10: 3.727%
+    BaB6: 0.712%    BaB6_B10: 3.427%
 
 All curves peak at 3-4 um. The optimum is set by the alpha range (~4 um),
 not by the capture cross section. Enrichment changes the yield, not the
@@ -521,9 +535,9 @@ optimal thickness.
 
 PRACTICAL PIN EFFICIENCY AT 3 um (PracticalPIN, >100 keV):
 
-    CaB6: 0.705%    CaB6_B10: 3.360%
-    SrB6: 0.657%    SrB6_B10: 3.119%
-    BaB6: 0.602%    BaB6_B10: 2.878%
+    CaB6: 0.705%    CaB6_B10: 3.349%
+    SrB6: 0.657%    SrB6_B10: 3.100%
+    BaB6: 0.602%    BaB6_B10: 2.881%
 
 PIN/ideal readout is ~0.85 (13-16% lower): the front stack transmits ~0.95 of
 the products and ~0.875 of those survive the 100 keV threshold.
@@ -574,9 +588,12 @@ Agreement across three orders of magnitude in thickness.
 
 A fit of sigma_eff to the natural-boron undoped sweeps (CaB6, SrB6, BaB6;
 90 points) gives 3869 +- 3 b (chi2/ndf = 80.6/89); 3840 b gives chi2 = 177.
-Adding the three undoped 100% B-10 materials gives the same value,
-3869.0 +- 1.5 b (chi2/ndf = 158/179). The 3840 b value has no refereed
-citation yet.
+The three undoped 100% B-10 materials alone (corrected densities) give
+3869.3 +- 1.8 b (chi2/ndf = 77.8/89), and the six together 3869.2 +- 1.5 b
+(chi2/ndf = 157.9/179); with 3840 b the six give chi2 = 516. Fits with
+binomial errors. The 3840 b value is quoted, e.g., in Table 1 of Guardiola
+et al., JINST 6 (2011) T09001, who take it from a textbook; a primary
+evaluation (ENDF/B or Mughabghab) still has to be cited.
 
 Internal consistency checks (all built into analysis scripts):
 
