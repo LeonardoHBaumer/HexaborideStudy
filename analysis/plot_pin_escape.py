@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 import os
-from hexdata import (load_sweep, B10_MATS, COLORS,
+from hexdata import (load_sweep, NATURAL_MATS, COLORS,
                      MARKERS, LINESTYLES, OUT_DIR, binom_err)
 
 def extract(df):
@@ -36,7 +36,7 @@ FS_LEGEND = 18
 
 fig, ax = plt.subplots(figsize=(19.7, 19.7))  # ~50 x 50 cm -- matches pin_efficiency_combined's width, square
 
-for mat in B10_MATS:
+for mat in NATURAL_MATS:
     d = load_sweep(mat, 'PracticalPIN', extract)
     if d is None:
         continue
@@ -58,7 +58,7 @@ ax.tick_params(axis='both', labelsize=FS_TICK)
 ax.grid(True, which='both', alpha=0.3)
 ax.legend(fontsize=FS_LEGEND)
 
-fig.suptitle('PracticalPIN: alphas leaving film (dashed) vs reaching ActiveSi (solid) -- 100% $^{10}$B\n'
+fig.suptitle('PracticalPIN: alphas leaving film (dashed) vs reaching ActiveSi (solid) -- natural boron\n'
              'Gap between curves = absorption in Al anode + p++ Si',
              fontsize=FS_TITLE, y=1.04)
 plt.tight_layout()

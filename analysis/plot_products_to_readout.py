@@ -25,10 +25,11 @@ def label(mat):
               .replace('_Li25', ' + 2.5 at% Li')
 
 
-fig, axes = plt.subplots(1, 2, figsize=(14, 6), sharey=True)
+fig, _ax = plt.subplots(1, 1, figsize=(8, 6))
+axes = [_ax]   # natural boron only (100% B-10 is not used in the paper)
 titles = ['Natural boron (19.9% B-10)', '100% B-10']
 
-for ax, mats, title in zip(axes, [NATURAL_MATS, B10_MATS], titles):
+for ax, mats, title in zip(axes, [NATURAL_MATS], titles):
     for mat in mats:
         d = load_sweep(mat, 'FilmOnSi', extract)
         if d is None:
@@ -53,7 +54,7 @@ plt.savefig(outfile, dpi=150, bbox_inches='tight')
 plt.show()
 
 print("\nPeak of the trade-off curve:")
-for mat in NATURAL_MATS + B10_MATS:
+for mat in NATURAL_MATS:
     d = load_sweep(mat, 'FilmOnSi', extract)
     if d is None:
         continue

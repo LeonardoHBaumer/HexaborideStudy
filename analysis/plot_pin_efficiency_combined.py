@@ -23,7 +23,7 @@ FS_LEGEND = 18
 
 fig, ax = plt.subplots(figsize=(19.7, 19.7))  # ~50 x 50 cm
 
-for mat in MATERIALS_ALL:
+for mat in NATURAL_MATS:
     d = load_sweep(mat, 'PracticalPIN', extract)
     if d is None:
         continue
@@ -77,9 +77,6 @@ fig.legend(handles=element_handles, title='Element', fontsize=FS_LEGEND,
 fig.legend(handles=li_handles, title='Li doping', fontsize=FS_LEGEND,
           title_fontsize=FS_LEGEND_TITLE, loc='lower center',
           bbox_to_anchor=(0.5, -0.03), ncol=1, frameon=False)
-fig.legend(handles=enrich_handles, title='B enrichment', fontsize=FS_LEGEND,
-          title_fontsize=FS_LEGEND_TITLE, loc='lower right',
-          bbox_to_anchor=(0.94, -0.03), ncol=1, frameon=False)
 
 plt.tight_layout(rect=[0, 0.08, 1, 1])
 
@@ -88,7 +85,7 @@ plt.savefig(outfile, dpi=300, bbox_inches='tight')
 plt.show()
 
 print("\nPeak efficiency (100 keV threshold):")
-for mat in MATERIALS_ALL:
+for mat in NATURAL_MATS:
     d = load_sweep(mat, 'PracticalPIN', extract)
     if d is None:
         continue

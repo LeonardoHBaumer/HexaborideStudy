@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 import matplotlib.lines as mlines
 import numpy as np
 import os
-from hexdata import (load_sweep, MATERIALS_ALL, COLORS, MARKERS, LINESTYLES,
+from hexdata import (load_sweep, NATURAL_MATS, COLORS, MARKERS, LINESTYLES,
                      OUT_DIR, binom_err)
 
 def extract(df):
@@ -28,7 +28,7 @@ FS_LEGEND = 18
 
 fig, ax = plt.subplots(figsize=(19.7, 19.7))  # ~50x50 cm
 
-for mat in MATERIALS_ALL:
+for mat in NATURAL_MATS:
     d = load_sweep(mat, 'FilmOnSi', extract)
     if d is None:
         continue
@@ -74,16 +74,13 @@ fig.legend(handles=element_handles, title='Element', loc='lower left',
 fig.legend(handles=doping_handles, title='Li doping', loc='lower center',
            bbox_to_anchor=(0.5, 0.01), ncol=1, fontsize=FS_LEGEND,
            title_fontsize=FS_LEGEND_TITLE, frameon=False)
-fig.legend(handles=enrich_handles, title='B enrichment', loc='lower right',
-           bbox_to_anchor=(0.97, 0.01), ncol=1, fontsize=FS_LEGEND,
-           title_fontsize=FS_LEGEND_TITLE, frameon=False)
 
 outfile = os.path.join(OUT_DIR, 'products_to_readout_combined.png')
 plt.savefig(outfile, dpi=300, bbox_inches='tight')
 plt.show()
 
 print("\nPeak of the trade-off curve:")
-for mat in MATERIALS_ALL:
+for mat in NATURAL_MATS:
     d = load_sweep(mat, 'FilmOnSi', extract)
     if d is None:
         continue
