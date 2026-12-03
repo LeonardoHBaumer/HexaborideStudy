@@ -639,8 +639,24 @@ the emitted gammas leave a 110 um film without interacting.
 
 Triggers with no ion crossing the front stack in PracticalPIN (threshold
 100 keV, natural boron) are 1.4-1.8% of all triggers at 3 um and 6-8.5% at 10
-um. The effect of a higher threshold on them was measured before the step
-fix and has not been repeated.
+um.
+
+THRESHOLD DEPENDENCE OF THE PIN EFFICIENCY (2026-12-03 sweep, thresholds 20-600
+keV applied to SensorEdep_keV of the existing CSVs, plateau 4-10 um, natural
+boron, Ca / Sr / Ba): the efficiency of the events with an ion crossing the
+stack falls from 0.718 / 0.658 / 0.607% at 100 keV to 0.542 / 0.496 / 0.459% at
+300 keV (-24.4 / -24.6 / -24.3%; B-10: -24.5 / -25.1 / -24.8%); the analytic
+model with the Al/Si stack gives -24.7%, and the simulation/model ratio of these
+events is 0.99-1.05. Including all triggers the fall is 27%. A 300 keV
+threshold removes 89-90% of the triggers without an ion (82-94% depending on
+material and thickness); their energy spectrum ends at the Compton edge of the
+478 keV gamma (311 keV). All captures among them carry a 478 keV gamma. A
+separate ~5% (natural boron) or ~1% (B-10) of the no-ion triggers are events
+without a capture in the film, 62-109 per 3.5e6 neutrons in all six undoped
+materials; their origin (neutron interactions in the Si or Al?) was not
+identified. Script: analysis/pin_threshold_sweep.py (reads the merged CSVs of the 18
+materials and writes umbral_barrido_PIN_v3.csv and espectro_sensor_PIN_v3.csv
+to ~/.claude-science-scratch/).
 
 DIRECT IONISATION BY THE NEUTRON:
 
@@ -803,8 +819,6 @@ LIMITATIONS
   - The ion step function was tuned on projected ranges in silicon (0.84 MeV
     Li-7 and 1.47 MeV alpha) and checked on elemental B-10 films; it was
     not varied further in the hexaborides.
-
-  - The 300 keV threshold study of the PIN was not repeated after the step fix.
 
   - Triton channel only partly scored. Li-6(n,t)alpha captures are counted
     as captures and their alpha is scored as an alpha, but there are no
