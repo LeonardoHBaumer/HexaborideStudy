@@ -672,10 +672,17 @@ observed/predicted capture at 3863 b is 1.003 +- 0.002 (natural, 1-10 um),
 chi2/ndf = 189.9/179), 3869.1 +- 2.9 b (three natural, 87.2/89) and 3868.6 +-
 1.8 b (three B-10, 102.6/89); with 3840 b the six give chi2 = 538. The fitted
 value is 0.15% above 3863 b, smaller than the rounding of the quoted 3840 b
-(three significant figures); the origin of this small excess was not
-investigated. The 3840 b value is quoted, e.g., in Table 1 of Guardiola et
-al., JINST 6 (2011) T09001, who take it from a textbook; a primary evaluation
-(ENDF/B or Mughabghab) still has to be cited.
+(three significant figures). The cross section actually used by the
+simulation can be read from the data file: G4NDL 4.7.1 obtains its neutron
+cross sections and final states from JEFF-3.3 (README.old3 of the data set;
+Plompen et al., Eur. Phys. J. A 56 (2020) 181; conversion described in
+Mendoza et al., IEEE Trans. Nucl. Sci. 61 (2014) 2357). The B-10(n,alpha)
+cross section (Inelastic/F27/5_10_Boron.z, MT 107) is 3842.6 b at 25.3 meV and
+3865.5 b at 25 meV (log-log interpolation; 3866.0 b by linear interpolation).
+The fitted 3868.7 +- 1.5 b is 2.7-3.2 b (1.8-2.1 sigma) above that value.
+The 3840 b value is quoted, e.g., in Table 1 of Guardiola et al., JINST 6
+(2011) T09001, who take it from a textbook (secondary source); the primary
+source of the data used here is the JEFF-3.3 evaluation.
 
 2) Ion transport. The ideal-readout efficiency was compared with the standard
 straight-track model (Guardiola et al. 2011, Eqs. 2.1-2.6, attributed there to
