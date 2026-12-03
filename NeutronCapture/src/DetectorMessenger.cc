@@ -20,7 +20,7 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction* det)
   fSetMaterialCmd->SetParameterName("material", false);
   fSetMaterialCmd->SetCandidates(
     "CaB6 SrB6 BaB6 "
-    "CaB6_B10 SrB6_B10 BaB6_B10 "
+    "CaB6_B10 SrB6_B10 BaB6_B10 B10_elem "
     "CaB6_Li1 CaB6_Li25 "
     "SrB6_Li1 SrB6_Li25 "
     "BaB6_Li1 BaB6_Li25 "

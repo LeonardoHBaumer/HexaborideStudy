@@ -7,6 +7,7 @@ G4Material* HexaborideMaterials::fBaB6         = nullptr;
 G4Material* HexaborideMaterials::fCaB6_B10     = nullptr;
 G4Material* HexaborideMaterials::fSrB6_B10     = nullptr;
 G4Material* HexaborideMaterials::fBaB6_B10     = nullptr;
+G4Material* HexaborideMaterials::fB10_elem     = nullptr;
 G4Material* HexaborideMaterials::fCaB6_Li1     = nullptr;
 G4Material* HexaborideMaterials::fCaB6_Li25    = nullptr;
 G4Material* HexaborideMaterials::fSrB6_Li1     = nullptr;
@@ -105,6 +106,10 @@ void HexaborideMaterials::DefineMaterials()
   fBaB6_B10 = new G4Material("BaB6_B10", 4.1786*g/cm3, 2);
   fBaB6_B10->AddElement(elBa, 1);
   fBaB6_B10->AddElement(elBoron_B10, 6);
+
+  // B10_elem: elemental boron, 100% B-10, density 2.46 g/cm3 (Guardiola et al. 2011, JINST 6 T09001, Table 3)
+  fB10_elem = new G4Material("B10_elem", 2.46*g/cm3, 1);
+  fB10_elem->AddElement(elBoron_B10, 1);
 
   // ============================================================
   // LI-DOPED HEXABORIDES — NATURAL BORON

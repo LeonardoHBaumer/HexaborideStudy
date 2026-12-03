@@ -72,6 +72,7 @@ G4VPhysicalVolume* DetectorConstruction::ConstructFilmSlab()
   else if (fFilmMaterialName == "SrB6")     filmMat = HexaborideMaterials::GetSrB6();
   else if (fFilmMaterialName == "BaB6")     filmMat = HexaborideMaterials::GetBaB6();
   else if (fFilmMaterialName == "CaB6_B10") filmMat = HexaborideMaterials::GetCaB6_B10();
+  else if (fFilmMaterialName == "B10_elem") filmMat = HexaborideMaterials::GetB10_elem();
   else if (fFilmMaterialName == "SrB6_B10") filmMat = HexaborideMaterials::GetSrB6_B10();
   else if (fFilmMaterialName == "BaB6_B10")     filmMat = HexaborideMaterials::GetBaB6_B10();
   else if (fFilmMaterialName == "CaB6_Li1")     filmMat = HexaborideMaterials::GetCaB6_Li1();
@@ -141,6 +142,7 @@ G4VPhysicalVolume* DetectorConstruction::ConstructFilmOnSi()
   else if (fFilmMaterialName == "SrB6")     filmMat = HexaborideMaterials::GetSrB6();
   else if (fFilmMaterialName == "BaB6")     filmMat = HexaborideMaterials::GetBaB6();
   else if (fFilmMaterialName == "CaB6_B10") filmMat = HexaborideMaterials::GetCaB6_B10();
+  else if (fFilmMaterialName == "B10_elem") filmMat = HexaborideMaterials::GetB10_elem();
   else if (fFilmMaterialName == "SrB6_B10") filmMat = HexaborideMaterials::GetSrB6_B10();
   else if (fFilmMaterialName == "BaB6_B10")     filmMat = HexaborideMaterials::GetBaB6_B10();
   else if (fFilmMaterialName == "CaB6_Li1")     filmMat = HexaborideMaterials::GetCaB6_Li1();
@@ -255,6 +257,7 @@ G4VPhysicalVolume* DetectorConstruction::ConstructPracticalPIN()
   else if (fFilmMaterialName == "SrB6")     filmMat = HexaborideMaterials::GetSrB6();
   else if (fFilmMaterialName == "BaB6")     filmMat = HexaborideMaterials::GetBaB6();
   else if (fFilmMaterialName == "CaB6_B10") filmMat = HexaborideMaterials::GetCaB6_B10();
+  else if (fFilmMaterialName == "B10_elem") filmMat = HexaborideMaterials::GetB10_elem();
   else if (fFilmMaterialName == "SrB6_B10") filmMat = HexaborideMaterials::GetSrB6_B10();
   else if (fFilmMaterialName == "BaB6_B10")     filmMat = HexaborideMaterials::GetBaB6_B10();
   else if (fFilmMaterialName == "CaB6_Li1")     filmMat = HexaborideMaterials::GetCaB6_Li1();

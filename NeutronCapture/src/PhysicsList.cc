@@ -1,6 +1,7 @@
 #include "PhysicsList.hh"
 
 #include "G4EmStandardPhysics.hh"
+#include "G4EmParameters.hh"
 #include "G4HadronElasticPhysicsHP.hh"
 #include "G4HadronPhysicsQGSP_BIC_HP.hh"
 #include "G4IonPhysics.hh"
@@ -14,7 +15,21 @@ PhysicsList::PhysicsList()
   SetVerboseLevel(1);
 
   // Electromagnetic processes
-  RegisterPhysics(new G4EmStandardPhysics());
+  auto* emPhysics = new G4EmStandardPhysics();
+
+  // Step limitation for ions and electrons. The Geant4 default (step <= 20 %
+  // of the range, <= 0.1 mm for ions) is far too coarse for the 1-5 um ranges
+  // of the B-10(n,alpha)Li-7 products: it shortens the Li-7 range by ~20 %
+  // and distorts the straggling (see verificacion_fisica_NeutronCapture.md).
+  // (0.01, 0.05 um) reproduces SRIM ranges in silicon within ~3 %.
+  // It must be set AFTER G4EmStandardPhysics is constructed, because that
+  // constructor resets the parameters to their defaults.
+  auto* emPar = G4EmParameters::Instance();
+  emPar->SetStepFunction(0.01, 0.05*um);
+  emPar->SetStepFunctionIons(0.01, 0.05*um);
+  emPar->SetStepFunctionLightIons(0.01, 0.05*um);
+
+  RegisterPhysics(emPhysics);
 
   // General particle decay
   RegisterPhysics(new G4DecayPhysics());

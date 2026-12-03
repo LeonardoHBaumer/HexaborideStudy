@@ -12,50 +12,66 @@
 /detector/setGeometry  PracticalPIN
 
 /detector/setThickness 1 um
+/random/setSeeds 130503932 10334396
 /run/beamOn 500000
 
 /detector/setThickness 1.5 um
+/random/setSeeds 130603935 10342315
 /run/beamOn 500000
 
 /detector/setThickness 2 um
+/random/setSeeds 130703938 10350234
 /run/beamOn 500000
 
 /detector/setThickness 2.5 um
+/random/setSeeds 130803941 10358153
 /run/beamOn 500000
 
 /detector/setThickness 3 um
+/random/setSeeds 130903944 10366072
 /run/beamOn 500000
 
 /detector/setThickness 3.5 um
+/random/setSeeds 131003947 10373991
 /run/beamOn 500000
 
 /detector/setThickness 4 um
+/random/setSeeds 131103950 10381910
 /run/beamOn 500000
 
 /detector/setThickness 4.5 um
+/random/setSeeds 131203953 10389829
 /run/beamOn 500000
 
 /detector/setThickness 5 um
+/random/setSeeds 131303956 10397748
 /run/beamOn 500000
 
 /detector/setThickness 5.5 um
+/random/setSeeds 131403959 10405667
 /run/beamOn 500000
 
 /detector/setThickness 6 um
+/random/setSeeds 131503962 10413586
 /run/beamOn 500000
 
 /detector/setThickness 6.5 um
+/random/setSeeds 131603965 10421505
 /run/beamOn 500000
 
 /detector/setThickness 7 um
+/random/setSeeds 131703968 10429424
 /run/beamOn 500000
 
 /detector/setThickness 8 um
+/random/setSeeds 131803971 10437343
 /run/beamOn 500000
 
 /detector/setThickness 9 um
+/random/setSeeds 131903974 10445262
 /run/beamOn 500000
 
 /detector/setThickness 10 um
+/random/setSeeds 132003977 10453181
 /run/beamOn 500000
 

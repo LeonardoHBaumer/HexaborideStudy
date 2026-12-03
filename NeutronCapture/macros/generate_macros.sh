@@ -5,6 +5,11 @@
 
 MACRO_DIR=$(dirname "$(readlink -f "$0")")
 
+# Counter used to give every run its own random seeds (otherwise every macro
+# starts from the same sequence and the results of different materials are
+# statistically correlated).
+K=0
+
 EVENTS=200000
 
 THICKNESSES="0.1 0.2 0.3 0.5 0.7 1 1.5 2 2.5 3 3.5 4 5 6 7 8 9 10 12 14 16 18 20 25 30 40 50 70 90 110"
@@ -35,8 +40,10 @@ for GEOM in FilmSlab FilmOnSi; do
 MACEOF
 
     for T in $THICKNESSES; do
+      K=$((K+1))
       cat >> "$OUTFILE" << MACEOF
 /detector/setThickness $T um
+/random/setSeeds $((100003*K+17)) $((7919*K+101))
 /run/beamOn $EVENTS
 
 MACEOF
@@ -67,8 +74,10 @@ for MAT in $MATERIALS_SLAB; do
 MACEOF
 
   for T in $THICKNESSES_PIN; do
+    K=$((K+1))
     cat >> "$OUTFILE" << MACEOF
 /detector/setThickness $T um
+/random/setSeeds $((100003*K+17)) $((7919*K+101))
 /run/beamOn $EVENTS_PIN
 
 MACEOF

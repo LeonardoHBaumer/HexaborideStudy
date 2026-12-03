@@ -36,6 +36,8 @@ class HexaborideMaterials
     static G4Material* GetCaB6_B10()  { return fCaB6_B10; }
     static G4Material* GetSrB6_B10()  { return fSrB6_B10; }
     static G4Material* GetBaB6_B10()  { return fBaB6_B10; }
+    // Elemental 100% B-10 reference film (validation vs. Guardiola et al. 2011), 2.46 g/cm3
+    static G4Material* GetB10_elem()  { return fB10_elem; }
     // Li-doped variants — natural boron
     static G4Material* GetCaB6_Li1()    { return fCaB6_Li1; }
     static G4Material* GetCaB6_Li25()   { return fCaB6_Li25; }
@@ -62,6 +64,7 @@ class HexaborideMaterials
     static G4Material* fCaB6_B10;
     static G4Material* fSrB6_B10;
     static G4Material* fBaB6_B10;
+    static G4Material* fB10_elem;
    // Li-doped variants — natural boron
     static G4Material* fCaB6_Li1;
     static G4Material* fCaB6_Li25;
