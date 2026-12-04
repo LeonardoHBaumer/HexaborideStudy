@@ -86,13 +86,24 @@ meeting of 2026-12-03/04; before that the code used the Materials Project values
 2.44, 3.42 and 4.28, which are calculated GGA densities). For comparison, the
 powder-XRD lattice parameters of Chen et al., J. Alloys Compd. 366 (2004) L6
 (4.1514, 4.1953, 4.2618 A) give 2.436, 3.429 and 4.338 g/cm3; the choice
-therefore carries an uncertainty of 0.3-1.3% in the density. The 100% B-10 and
-Li-doped densities keep the unit-cell volume of the undoped natural-boron
-compound and only change the mass of the formula unit:
-rho = rho_undoped x M_new / M_undoped (M(B-10) = 10.013 g/mol; Li mass 0.491 and
-1.245 g/mol per MB6 for 1.0 and 2.5 at%). This rule is supported only partly by
-the literature on isotope effects on lattice constants (no data exist for
-hexaborides; see the project notes).
+therefore carries an uncertainty of 0.3-1.3% in the density.
+
+Density rules (all decided with the PI):
+ - 100% B-10 compounds keep the unit-cell volume of the natural-boron compound
+   and only change the mass of the formula unit:
+   rho(B-10) = rho(natural) x M(B-10) / M(natural), M(B-10) = 10.013 g/mol.
+   This rule is supported only partly by the literature on isotope effects on
+   lattice constants (no data exist for hexaborides; see the project notes).
+ - Li-doped compounds (rule B, 2026-12-04): the density is that of the undoped
+   compound with the same boron isotopic composition, i.e. the cell is assumed
+   to expand just enough to absorb the mass of the Li. Hirales et al. (2026)
+   report no density of any sample; their lattice parameters (Fig. 4) imply a
+   density change between +0.07 and -0.6% at the measured Li levels if the Li
+   adds mass, and between -0.4 and -2.4% if the Li replaces the metal. The Li
+   site is unresolved (their 7Li NMR shows two ionic sites, assigned
+   qualitatively to interstitial and substitutional positions). Rule B sits at
+   the upper end of that range. Li mass 0.491 and 1.245 g/mol per MB6 for 1.0
+   and 2.5 at%.
 
     Material        Density (g/cm3)   n(B-10) (cm^-3)   Notes
     CaB6             2.4311         1.666e+22      natural B
@@ -101,36 +112,30 @@ hexaborides; see the project notes).
     CaB6_B10         2.3202         8.370e+22      100% B-10
     SrB6_B10         3.3033         8.081e+22      100% B-10
     BaB6_B10         4.2163         7.718e+22      100% B-10
-    CaB6_Li1         2.4425         1.666e+22      natural B, 1.0 at% Li
-    CaB6_Li25        2.4599         1.666e+22      natural B, 2.5 at% Li
-    SrB6_Li1         3.4214         1.608e+22      natural B, 1.0 at% Li
-    SrB6_Li25        3.4382         1.608e+22      natural B, 2.5 at% Li
-    BaB6_Li1         4.3291         1.536e+22      natural B, 1.0 at% Li
-    BaB6_Li25        4.3452         1.536e+22      natural B, 2.5 at% Li
-    CaB6_B10_Li1     2.3316         8.370e+22      100% B-10, 1.0 at% Li
-    CaB6_B10_Li25    2.3490         8.370e+22      100% B-10, 2.5 at% Li
-    SrB6_B10_Li1     3.3143         8.081e+22      100% B-10, 1.0 at% Li
-    SrB6_B10_Li25    3.3312         8.081e+22      100% B-10, 2.5 at% Li
-    BaB6_B10_Li1     4.2268         7.718e+22      100% B-10, 1.0 at% Li
-    BaB6_B10_Li25    4.2429         7.718e+22      100% B-10, 2.5 at% Li
+    CaB6_Li1         2.4311         1.658e+22      natural B, 1.0 at% Li
+    CaB6_Li25        2.4311         1.646e+22      natural B, 2.5 at% Li
+    SrB6_Li1         3.4104         1.603e+22      natural B, 1.0 at% Li
+    SrB6_Li25        3.4104         1.595e+22      natural B, 2.5 at% Li
+    BaB6_Li1         4.3186         1.532e+22      natural B, 1.0 at% Li
+    BaB6_Li25        4.3186         1.526e+22      natural B, 2.5 at% Li
+    CaB6_B10_Li1     2.3202         8.330e+22      100% B-10, 1.0 at% Li
+    CaB6_B10_Li25    2.3202         8.268e+22      100% B-10, 2.5 at% Li
+    SrB6_B10_Li1     3.3033         8.054e+22      100% B-10, 1.0 at% Li
+    SrB6_B10_Li25    3.3033         8.014e+22      100% B-10, 2.5 at% Li
+    BaB6_B10_Li1     4.2163         7.698e+22      100% B-10, 1.0 at% Li
+    BaB6_B10_Li25    4.2163         7.669e+22      100% B-10, 2.5 at% Li
     B10_elem        2.4600            1.479e23          validation film only: elemental B, 100% B-10
                                                         (density as in Table 3 of Guardiola et al. 2011)
 
-DENSITIES OF THE 100% B-10 MATERIALS
-
-The _B10 materials keep the unit-cell volume of the natural-boron compound;
-only the mass of the formula unit changes (6 x 10.013 instead of 6 x 10.811
-g/mol): rho(B-10) = rho(natural) x M(B-10) / M(natural). The ranges of the ions
-in micrometres are then the same in the natural and the B-10 compounds. All
-27 _B10 macros use the 19-column CSVs with the corrected gamma counting. The
-Li mass of the B-10 compounds is the same as for natural boron (0.491 and 1.245
-g/mol per MB6).
-
 HISTORY OF THE DENSITIES: until 2026-12-03 the code used 2.44 / 3.42 / 4.28 g/cm3
-(natural boron); the Ba value was 1.3% below the X-ray densities of published
-lattice constants. The complete sweep (1368 points) was repeated on 2026-12-04
-with the densities of the table above, so that results of all earlier sweeps
-are obsolete.
+(natural boron). The sweep of 2026-12-04 (morning) used the Hirales densities and,
+for the Li-doped materials, a constant unit-cell volume (rho x M_doped /
+M_undoped: +0.2 to +1.2 %). The 12 Li-doped materials were re-run the same
+day with rule B (912 points, same seeds, 2 h); the data of the constant-cell run
+are kept outside the repository (~/HexaborideStudy_backup_pre_parche_2026-12-01/
+ntuple_v4_celdaconstante) and its summary is the project artifact summary_all_v4.csv.
+The effect of the rule on the capture is -0.2 to -1.1 % (pooled), as expected from
+the density difference, and is <= 0.4 % on the readout and PIN observables.
 
 LITHIUM DOPING MODEL
 
@@ -149,44 +154,50 @@ reaction Li-6(n,t)alpha. This channel is counted as a capture and its alpha
 is scored as an alpha; the triton is tracked and its energy deposit in the
 film falls into OtherFilmEdep (see LIMITATIONS).
 
-KEY FINDING ON LITHIUM DOPING (all 1368 points of the 2026-12-04 sweep: fine ion
-steps, independent seeds, densities of Hirales 2026, constant cell volume)
+KEY FINDING ON LITHIUM DOPING (the 12 Li materials re-run on 2026-12-04 with rule
+B; fine ion steps, independent seeds)
 
-At 1.0-2.5 at% Li the capture probability changes by <= 0.2% (analytic
-expectation including Li-6, sigma = 940 b: +0.10% and +0.27% for natural
-boron), so B-10 dilution is not the cause of any efficiency change. Changes
-versus the undoped material, pooled over thickness (inverse-variance mean per
-cation, then over the three cations; errors are statistical and independent; the
-analytic model, Bragg additivity of elemental stopping powers, is in
-parentheses; analysis/ files dopaje_Li_agregado_v4.csv):
+Li level: 1.0 and 2.5 at% mean 1 and 2.5 Li atoms per 100 TOTAL atoms (PI
+decision), i.e. x = 0.0707 and 0.1795 Li per MB6. The "at.%" of Fig. 4 of Hirales
+et al. (2026), 1.03-2.71, is 100 x x per formula unit (inferred from their sample
+names CaB6:Li0.0228 etc.), so the same label means 7 times less Li there: our
+levels are 2.6-7.9 times the maximum measured. Any paper must define at.% and give
+the conversion.
 
-    natural boron, 2.5 at%:  capture +0.17 +- 0.16% (+0.27)   ideal readout -1.32 +- 0.55% (-0.97)
-                             PIN total (>300 keV) -0.70 +- 0.51% (-1.22)   PIN ion-triggered -1.61 +- 0.51% (-1.22)
-    natural boron, 1.0 at%:  capture -0.04 +- 0.16% (+0.10)   ideal readout -1.07 +- 0.55% (-0.39)
-                             PIN total -0.56 +- 0.51% (-0.49)   PIN ion-triggered -0.93 +- 0.51% (-0.49)
-    100% B-10,    2.5 at%:   capture +0.09 +- 0.06% (+0.05)   ideal readout -0.87 +- 0.26% (-1.00)
-                             PIN total -1.11 +- 0.24% (-1.24)   PIN ion-triggered -1.32 +- 0.24% (-1.24)
-    100% B-10,    1.0 at%:   capture +0.03 +- 0.06% (+0.02)   ideal readout -0.40 +- 0.26% (-0.39)
-                             PIN total -0.57 +- 0.24% (-0.49)   PIN ion-triggered -0.64 +- 0.24% (-0.49)
+At these levels the capture changes by -0.2 to -0.7% (analytic expectation, with
+Li-6 at 940 b, -0.23 / -0.58% for natural boron: the loss of B-10 atoms per cm3
+at fixed density, 0.5-1.2%, partly offset by the Li-6 captures, +0.11 / +0.27%).
+Changes versus the undoped material, pooled over thickness (inverse-variance mean
+per cation, then over the three cations; statistical, independent errors; the
+analytic model, Bragg additivity of elemental stopping powers, in parentheses;
+file dopaje_Li_agregado_v5.csv):
 
-The decrease of the readout of about 1% at 2.5 at% is what the density
-assumption alone predicts. With the constant-lattice rule the Li-doped material
-is 0.2-1.2% denser, so the ion ranges are shorter by about the same fraction
-(range ~ 1/density). The analytic straight-track model (Guardiola et al. 2011,
-Eqs. 2.1-2.6, summed over alpha and Li-7 and over the two branches, products of
-B-10 only) agrees with every cation x enrichment x dose combination within about
-1.3 sigma. With natural boron the noise (0.5%) does not resolve effects of 1%;
-with B-10 (0.25%) the effect is seen and agrees with the model. The result
-follows from the assumed unit cell; it is not an independent test of Li
-incorporation. Because the sign and size depend on that assumption (a Li atom
-that did not add mass to the cell would change nothing), the doping variants
-are a sensitivity study, not a prediction for a specific crystal. The Li levels
-measured by Hirales et al. (2026) are 3-7 times lower than the simulated ones.
-Li-6 captures emit no Li-7 and no 478 keV gamma: the gamma emission per capture
-falls by 0.0015 (1.0 at%) and 0.0030 (2.5 at%) in natural boron (mean of the
-three cations), against 0.0010 and 0.0026 expected from the Li-6 capture
-fraction (0.11% and 0.27%, sigma = 940 b). Li doping is not an effective lever
-for improving neutron detection efficiency in hexaborides.
+    natural boron, 2.5 at%:  capture -0.66 +- 0.16% (-0.58)   ideal readout -1.30 +- 0.55% (-1.12)
+                             PIN total (>300 keV) -0.48 +- 0.51% (-1.18)   PIN ion-triggered -1.39 +- 0.51% (-1.18)
+    natural boron, 1.0 at%:  capture -0.37 +- 0.16% (-0.23)   ideal readout -1.01 +- 0.55% (-0.44)
+                             PIN total -0.53 +- 0.51% (-0.47)   PIN ion-triggered -0.88 +- 0.51% (-0.47)
+    100% B-10,    2.5 at%:   capture -0.59 +- 0.06% (-0.72)   ideal readout -0.96 +- 0.26% (-1.05)
+                             PIN total -0.93 +- 0.24% (-1.06)   PIN ion-triggered -1.12 +- 0.24% (-1.06)
+    100% B-10,    1.0 at%:   capture -0.24 +- 0.06% (-0.29)   ideal readout -0.41 +- 0.26% (-0.42)
+                             PIN total -0.53 +- 0.24% (-0.42)   PIN ion-triggered -0.61 +- 0.24% (-0.42)
+
+The model agrees with the simulation within about 2 sigma in every case (the
+largest deviation is the B-10 capture at 2.5 at%: -0.59 +- 0.06 against -0.72).
+With natural boron the noise (0.5%) does not resolve effects of 1%; with B-10
+(0.25%) the effect is seen. The readout falls by about 1% at 2.5 at% under both
+density rules tried (constant cell volume: shorter ranges; fixed density: fewer B-10
+atoms per cm3), so the sign and size of the readout change do not depend on the
+rule, but the capture does: +0.17 +- 0.16% (natural) and +0.09 +- 0.06% (B-10) with
+the constant cell (rule A, earlier run) against -0.66 and -0.59% with rule B. The
+result follows from the assumed density; it is not an independent test of Li
+incorporation, and a Li that replaced the metal instead of adding mass would give
+a different density (model: -3.5 / -8.9% at 1.0 / 2.5 at%, readout +2 / +5%; not
+simulated). The doping variants are therefore a sensitivity study, not a
+prediction for a specific crystal. Li-6 captures emit no Li-7 and no 478 keV gamma:
+the gamma emission per capture falls by 0.0015 (1.0 at%) and 0.0030 (2.5 at%) in
+natural boron (mean of the three cations), against 0.0010 and 0.0026 expected from
+the Li-6 capture fraction (0.11% and 0.27%, sigma = 940 b). Li doping is not an
+effective lever for improving neutron detection efficiency in hexaborides.
 
 Note on CATIMA: when the Li-doped compositions were given to CATIMA as one
 compound with a fractional stoichiometry (pycatima 1.982), its stopping power
@@ -571,10 +582,10 @@ plot_pin_barplot.py
 --------------------------------------------------------------------------------
 RESULTS SUMMARY
 
-All results come from the sweep of 2026-12-04 (densities of Hirales 2026, fine
+All results come from the sweep of 2026-12-04 (the 12 Li-doped materials were re-run later that day with density rule B; the six undoped materials are unchanged) (densities of Hirales 2026, fine
 ion steps, independent seeds; 200,000 events per point, 500,000 for
 PracticalPIN; errors are binomial). Natural boron / 100% B-10. Earlier numbers
-are obsolete. Tables: tabla_3um_18_materiales_v4.csv, maximos_y_mesetas_v4.csv.
+are obsolete. Tables: tabla_3um_18_materiales_v5.csv, maximos_y_mesetas_v4.csv (undoped materials only; unchanged by the Li re-run).
 
 CAPTURE AT 3 um (FilmSlab), %:
 
@@ -631,12 +642,12 @@ b). The film is practically transparent to the capture gamma, but not exactly:
 interacting (natural boron).
 
 THRESHOLD DEPENDENCE OF THE PIN EFFICIENCY (thresholds 20-600 keV applied to
-SensorEdep_keV of the existing CSVs, plateau 4-10 um; umbral_PIN_resumen_v4.csv):
+SensorEdep_keV of the existing CSVs, plateau 4-10 um; umbral_PIN_resumen_v5.csv):
 the efficiency of the events with an ion crossing the stack falls from 0.712 /
 0.663 / 0.605% at 100 keV to 0.538 / 0.500 / 0.458% at 300 keV in natural boron
 (-24.4 / -24.6 / -24.4%; B-10: -24.6 / -25.0 / -25.0%); the analytic model with
 the Al/Si stack gives -24.8 / -24.7 / -24.7% (natural) and -25.1 / -25.0 /
--24.9% (B-10). Including all triggers the fall is 27.1-28.4%. Triggers with no
+-24.9% (B-10). Including all triggers the fall is 26.7-28.4% (18 materials). Triggers with no
 ion crossing the stack (100 keV) are 4.2 / 4.8 / 4.9% of all triggers in natural
 boron (4.3-5.1% in B-10); a 300 keV threshold removes 89 / 90 / 87% of them
 (91-92% in B-10); their energy spectrum ends at the Compton edge of the 478 keV
@@ -645,7 +656,7 @@ of the no-ion triggers (5.7 / 7.6 / 6.4% of them in natural boron, 0.9-1.2% in
 B-10) are events without a capture in the film; their origin (neutron
 interactions in the Si or Al?) was not identified. Script:
 analysis/pin_threshold_sweep.py (reads the merged CSVs of the 18 materials and
-writes umbral_barrido_PIN_v4.csv and espectro_sensor_PIN_v4.csv to
+writes umbral_barrido_PIN_v5.csv and espectro_sensor_PIN_v5.csv to
 ~/.claude-science-scratch/).
 
 DIRECT IONISATION BY THE NEUTRON:
