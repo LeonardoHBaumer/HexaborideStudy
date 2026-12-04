@@ -2,13 +2,13 @@
 Builds summary_all.csv: one row per (material, geometry, thickness) from the
 merged per-event CSVs (19 columns, see hexdata.COLUMNS).
 
-By default only the natural-boron materials are summarised (the 100% B-10
-materials are not used in the paper). Errors are binomial,
+By default all 18 materials are summarised (natural boron, 100% B-10 and the Li-doped
+variants of both); use --natural for the natural-boron materials only. Errors are binomial,
 sqrt(p (1 - p) / N), except products_to_sensor_err, which is sqrt(k) / N for k
 products.
 
 Usage:
-    python make_summary.py [ntuple_dir] [output_csv] [--all]
+    python make_summary.py [ntuple_dir] [output_csv] [--natural]
 """
 import glob
 import os
@@ -18,12 +18,12 @@ import numpy as np
 import pandas as pd
 
 from hexdata import (COLUMNS, NATURAL_MATS, MATERIALS_ALL, NTUPLE_DIR, OUT_DIR,
-                     parse_thickness)
+                     parse_thickness, PIN_THRESHOLD_KEV)
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 ntuple_dir = args[0] if len(args) > 0 else NTUPLE_DIR
 out_csv = args[1] if len(args) > 1 else os.path.join(OUT_DIR, 'summary_all.csv')
-materials = MATERIALS_ALL if '--all' in sys.argv else NATURAL_MATS
+materials = NATURAL_MATS if '--natural' in sys.argv else MATERIALS_ALL
 GEOMS = ['FilmSlab', 'FilmOnSi', 'PracticalPIN']
 
 
@@ -83,11 +83,16 @@ for mat in materials:
                 pe, pee = binom(int((d['SensorEdep_keV'] > 100).sum()), n)
                 row['pin_eff_gt100keV'] = pe
                 row['pin_eff_err'] = pee
+                p3, p3e = binom(int((d['SensorEdep_keV'] > PIN_THRESHOLD_KEV).sum()), n)
+                row['pin_eff_gt300keV'] = p3
+                row['pin_eff_gt300keV_err'] = p3e
                 row['alpha_through_stack_per_neutron'] = d['AlphaThroughStack'].sum() / n
                 row['li7_through_stack_per_neutron'] = d['Li7ThroughStack'].sum() / n
             else:
                 row['pin_eff_gt100keV'] = np.nan
                 row['pin_eff_err'] = np.nan
+                row['pin_eff_gt300keV'] = np.nan
+                row['pin_eff_gt300keV_err'] = np.nan
                 row['alpha_through_stack_per_neutron'] = np.nan
                 row['li7_through_stack_per_neutron'] = np.nan
             rows.append(row)

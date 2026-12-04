@@ -21,11 +21,10 @@ def label(mat):
     return m
 
 
-fig, _ax = plt.subplots(1, 1, figsize=(8, 6))
-axes = [_ax]   # natural boron only (100% B-10 is not used in the paper)
+fig, axes = plt.subplots(1, 2, figsize=(14, 6), sharey=True)
 titles = ['Natural boron (19.9% B-10)', '100% B-10']
 
-for ax, mats, title in zip(axes, [NATURAL_MATS], titles):
+for ax, mats, title in zip(axes, [NATURAL_MATS, B10_MATS], titles):
     for mat in mats:
         d = load_sweep(mat, 'FilmSlab', extract)
         if d is None:
@@ -52,7 +51,7 @@ plt.show()
 
 print(f"\n{'Material':<16} {'t(um)':>7} {'Capture (%)':>13}")
 print("-" * 40)
-for mat in NATURAL_MATS:
+for mat in NATURAL_MATS + B10_MATS:
     d = load_sweep(mat, 'FilmSlab', extract)
     if d is None:
         continue

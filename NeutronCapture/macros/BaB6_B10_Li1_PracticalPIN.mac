@@ -12,66 +12,66 @@
 /detector/setGeometry  PracticalPIN
 
 /detector/setThickness 1 um
-/random/setSeeds 133704028 10587804
+/random/setSeeds 633719028 50182804
 /run/beamOn 500000
 
 /detector/setThickness 1.5 um
-/random/setSeeds 133804031 10595723
+/random/setSeeds 633819031 50190723
 /run/beamOn 500000
 
 /detector/setThickness 2 um
-/random/setSeeds 133904034 10603642
+/random/setSeeds 633919034 50198642
 /run/beamOn 500000
 
 /detector/setThickness 2.5 um
-/random/setSeeds 134004037 10611561
+/random/setSeeds 634019037 50206561
 /run/beamOn 500000
 
 /detector/setThickness 3 um
-/random/setSeeds 134104040 10619480
+/random/setSeeds 634119040 50214480
 /run/beamOn 500000
 
 /detector/setThickness 3.5 um
-/random/setSeeds 134204043 10627399
+/random/setSeeds 634219043 50222399
 /run/beamOn 500000
 
 /detector/setThickness 4 um
-/random/setSeeds 134304046 10635318
+/random/setSeeds 634319046 50230318
 /run/beamOn 500000
 
 /detector/setThickness 4.5 um
-/random/setSeeds 134404049 10643237
+/random/setSeeds 634419049 50238237
 /run/beamOn 500000
 
 /detector/setThickness 5 um
-/random/setSeeds 134504052 10651156
+/random/setSeeds 634519052 50246156
 /run/beamOn 500000
 
 /detector/setThickness 5.5 um
-/random/setSeeds 134604055 10659075
+/random/setSeeds 634619055 50254075
 /run/beamOn 500000
 
 /detector/setThickness 6 um
-/random/setSeeds 134704058 10666994
+/random/setSeeds 634719058 50261994
 /run/beamOn 500000
 
 /detector/setThickness 6.5 um
-/random/setSeeds 134804061 10674913
+/random/setSeeds 634819061 50269913
 /run/beamOn 500000
 
 /detector/setThickness 7 um
-/random/setSeeds 134904064 10682832
+/random/setSeeds 634919064 50277832
 /run/beamOn 500000
 
 /detector/setThickness 8 um
-/random/setSeeds 135004067 10690751
+/random/setSeeds 635019067 50285751
 /run/beamOn 500000
 
 /detector/setThickness 9 um
-/random/setSeeds 135104070 10698670
+/random/setSeeds 635119070 50293670
 /run/beamOn 500000
 
 /detector/setThickness 10 um
-/random/setSeeds 135204073 10706589
+/random/setSeeds 635219073 50301589
 /run/beamOn 500000
 

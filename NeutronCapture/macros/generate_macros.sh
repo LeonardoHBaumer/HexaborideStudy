@@ -8,7 +8,7 @@ MACRO_DIR=$(dirname "$(readlink -f "$0")")
 # Counter used to give every run its own random seeds (otherwise every macro
 # starts from the same sequence and the results of different materials are
 # statistically correlated).
-K=0
+K=5000
 
 EVENTS=200000
 

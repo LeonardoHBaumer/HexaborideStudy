@@ -22,6 +22,6 @@ for mat in mats:
                 for lo,n in zip(bins[:-1],h): spec.append(dict(material=mat,t_um=float(t),pop=lab,bin_lo_keV=int(lo),n=int(n)))
     print(mat,round(time.time()-t0),flush=True)
 sc=os.path.expanduser("~/.claude-science-scratch/")
-pd.DataFrame(rows).to_csv(sc+"umbral_barrido_PIN_v3.csv",index=False)
-pd.DataFrame(spec).to_csv(sc+"espectro_sensor_PIN_v3.csv",index=False)
+pd.DataFrame(rows).to_csv(sc+"umbral_barrido_PIN_v4.csv",index=False)
+pd.DataFrame(spec).to_csv(sc+"espectro_sensor_PIN_v4.csv",index=False)
 print("DONE",flush=True)

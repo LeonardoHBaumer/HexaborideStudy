@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+from hexdata import PIN_THRESHOLD_KEV
 import numpy as np
 import os
 
@@ -8,7 +9,7 @@ from hexdata import (load_sweep, NATURAL_MATS, B10_MATS, COLORS,
 
 def extract(df):
     n    = len(df)
-    hits = (df['SensorEdep_keV'] > 100).sum()
+    hits = (df['SensorEdep_keV'] > PIN_THRESHOLD_KEV).sum()
     nc   = df['Captured'].sum()
     return {
         'eff':     hits / n,
@@ -22,11 +23,10 @@ def label(mat):
               .replace('_Li25', ' + 2.5 at% Li')
 
 
-fig, _ax = plt.subplots(1, 1, figsize=(8, 6))
-axes = [_ax]   # natural boron only (100% B-10 is not used in the paper)
+fig, axes = plt.subplots(1, 2, figsize=(14, 6), sharey=True)
 titles = ['Natural boron (19.9% B-10)', '100% B-10']
 
-for ax, mats, title in zip(axes, [NATURAL_MATS], titles):
+for ax, mats, title in zip(axes, [NATURAL_MATS, B10_MATS], titles):
     for mat in mats:
         d = load_sweep(mat, 'PracticalPIN', extract)
         if d is None:
@@ -41,7 +41,7 @@ for ax, mats, title in zip(axes, [NATURAL_MATS], titles):
     ax.grid(True, alpha=0.3)
     ax.legend(fontsize=8)
 
-axes[0].set_ylabel('ActiveSi detection efficiency at 100 keV (%)')
+axes[0].set_ylabel('ActiveSi detection efficiency at 300 keV (%)')
 fig.suptitle('Practical planar PIN: converter thickness sweep', y=1.01)
 
 plt.tight_layout()
@@ -49,8 +49,8 @@ outfile = os.path.join(OUT_DIR, 'pin_efficiency.png')
 plt.savefig(outfile, dpi=150, bbox_inches='tight')
 plt.show()
 
-print("\nPeak efficiency (100 keV threshold):")
-for mat in NATURAL_MATS:
+print("\nPeak efficiency (300 keV threshold):")
+for mat in NATURAL_MATS + B10_MATS:
     d = load_sweep(mat, 'PracticalPIN', extract)
     if d is None:
         continue

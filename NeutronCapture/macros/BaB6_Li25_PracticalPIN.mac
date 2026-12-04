@@ -12,66 +12,66 @@
 /detector/setGeometry  PracticalPIN
 
 /detector/setThickness 1 um
-/random/setSeeds 125703788 9954284
+/random/setSeeds 625718788 49549284
 /run/beamOn 500000
 
 /detector/setThickness 1.5 um
-/random/setSeeds 125803791 9962203
+/random/setSeeds 625818791 49557203
 /run/beamOn 500000
 
 /detector/setThickness 2 um
-/random/setSeeds 125903794 9970122
+/random/setSeeds 625918794 49565122
 /run/beamOn 500000
 
 /detector/setThickness 2.5 um
-/random/setSeeds 126003797 9978041
+/random/setSeeds 626018797 49573041
 /run/beamOn 500000
 
 /detector/setThickness 3 um
-/random/setSeeds 126103800 9985960
+/random/setSeeds 626118800 49580960
 /run/beamOn 500000
 
 /detector/setThickness 3.5 um
-/random/setSeeds 126203803 9993879
+/random/setSeeds 626218803 49588879
 /run/beamOn 500000
 
 /detector/setThickness 4 um
-/random/setSeeds 126303806 10001798
+/random/setSeeds 626318806 49596798
 /run/beamOn 500000
 
 /detector/setThickness 4.5 um
-/random/setSeeds 126403809 10009717
+/random/setSeeds 626418809 49604717
 /run/beamOn 500000
 
 /detector/setThickness 5 um
-/random/setSeeds 126503812 10017636
+/random/setSeeds 626518812 49612636
 /run/beamOn 500000
 
 /detector/setThickness 5.5 um
-/random/setSeeds 126603815 10025555
+/random/setSeeds 626618815 49620555
 /run/beamOn 500000
 
 /detector/setThickness 6 um
-/random/setSeeds 126703818 10033474
+/random/setSeeds 626718818 49628474
 /run/beamOn 500000
 
 /detector/setThickness 6.5 um
-/random/setSeeds 126803821 10041393
+/random/setSeeds 626818821 49636393
 /run/beamOn 500000
 
 /detector/setThickness 7 um
-/random/setSeeds 126903824 10049312
+/random/setSeeds 626918824 49644312
 /run/beamOn 500000
 
 /detector/setThickness 8 um
-/random/setSeeds 127003827 10057231
+/random/setSeeds 627018827 49652231
 /run/beamOn 500000
 
 /detector/setThickness 9 um
-/random/setSeeds 127103830 10065150
+/random/setSeeds 627118830 49660150
 /run/beamOn 500000
 
 /detector/setThickness 10 um
-/random/setSeeds 127203833 10073069
+/random/setSeeds 627218833 49668069
 /run/beamOn 500000
 

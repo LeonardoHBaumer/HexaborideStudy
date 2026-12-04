@@ -8,15 +8,15 @@ from hexdata import OUT_DIR, NTUPLE_DIR, COLUMNS, binom_err
 TARGET_T = '3p0'  # 3 um
 
 GROUPS = [
-    ('CaB$_6$\nundoped',   'CaB6'),
-    ('CaB$_6$\n+1.0% Li',  'CaB6_Li1'),
-    ('CaB$_6$\n+2.5% Li',  'CaB6_Li25'),
-    ('SrB$_6$\nundoped',   'SrB6'),
-    ('SrB$_6$\n+1.0% Li',  'SrB6_Li1'),
-    ('SrB$_6$\n+2.5% Li',  'SrB6_Li25'),
-    ('BaB$_6$\nundoped',   'BaB6'),
-    ('BaB$_6$\n+1.0% Li',  'BaB6_Li1'),
-    ('BaB$_6$\n+2.5% Li',  'BaB6_Li25'),
+    ('CaB$_6$\nundoped',   'CaB6',      'CaB6_B10'),
+    ('CaB$_6$\n+1.0% Li',  'CaB6_Li1',  'CaB6_B10_Li1'),
+    ('CaB$_6$\n+2.5% Li',  'CaB6_Li25', 'CaB6_B10_Li25'),
+    ('SrB$_6$\nundoped',   'SrB6',      'SrB6_B10'),
+    ('SrB$_6$\n+1.0% Li',  'SrB6_Li1',  'SrB6_B10_Li1'),
+    ('SrB$_6$\n+2.5% Li',  'SrB6_Li25', 'SrB6_B10_Li25'),
+    ('BaB$_6$\nundoped',   'BaB6',      'BaB6_B10'),
+    ('BaB$_6$\n+1.0% Li',  'BaB6_Li1',  'BaB6_B10_Li1'),
+    ('BaB$_6$\n+2.5% Li',  'BaB6_Li25', 'BaB6_B10_Li25'),
 ]
 
 COLOR_NAT = '#2a78d6'   # blue -- natural boron
@@ -46,13 +46,13 @@ def load_readout(mat, t_str):
 # group labels (same layout as capture_barplot_3um.py).
 fig, ax = plt.subplots(figsize=(19.7, 12.0))  # ~50 cm wide, taller than 50cm
 x      = np.arange(len(GROUPS))
-width  = 0.6
-offset = 0.0
+width  = 0.35
+offset = width / 2
 
 results = []
-for i, (lbl, mat_nat) in enumerate(GROUPS):
+for i, (lbl, mat_nat, mat_b10) in enumerate(GROUPS):
     val_nat, err_nat = load_readout(mat_nat, TARGET_T)
-    val_b10, err_b10 = None, None   # 100% B-10 not used
+    val_b10, err_b10 = load_readout(mat_b10, TARGET_T)
     results.append((i, val_nat, err_nat, val_b10, err_b10))
 
     if val_nat is not None:
@@ -68,12 +68,12 @@ for i, (lbl, mat_nat) in enumerate(GROUPS):
                 f'{val_b10:.3f}', ha='center', va='center',
                 fontsize=FS_BARVAL, rotation=90, color='black', fontweight='bold')
 
-tallest = max((val_nat + (err_nat or 0)) for _, val_nat, err_nat, _, _ in results
-              if val_nat is not None)
+tallest = max((val_b10 + (err_b10 or 0)) for _, _, _, val_b10, err_b10 in results
+              if val_b10 is not None)
 
 # Extra headroom: bars+enrichment in the lower band, group labels at
 # ~78%, legend in a dedicated empty band above that.
-ax.set_ylim(0, tallest * 1.6)
+ax.set_ylim(0, tallest * 1.9)
 y_range = ax.get_ylim()[1]
 
 for i, val_nat, err_nat, val_b10, err_b10 in results:
@@ -100,9 +100,11 @@ ax.set_title(f'Products reaching ideal Si readout at {TARGET_T.replace("p", ".")
 
 legend = [
     mpatches.Patch(color=COLOR_NAT, label='Natural boron (19.9% $^{10}$B)'),
+    mpatches.Patch(color=COLOR_B10, label='100% $^{10}$B'),
+    mpatches.Patch(color='none', label='\u00d7N = enrichment factor ($^{10}$B / natural)'),
 ]
 ax.legend(handles=legend, fontsize=FS_LEGEND, loc='upper center',
-          bbox_to_anchor=(0.5, 0.99), ncol=1, frameon=True,
+          bbox_to_anchor=(0.5, 0.99), ncol=3, frameon=True,
           facecolor='white', edgecolor='#cccccc', framealpha=0.9)
 
 ax.grid(axis='y', alpha=0.3)

@@ -78,64 +78,59 @@ MATERIALS
 --------------------------------------------------------------------------------
 
 18 materials in total. All share the same crystal structure (MB6, cubic).
-The undoped densities in HexaborideMaterials.cc are Materials Project
-(calculated, GGA) values: SrB6 3.42 g/cm3 (mp-242) and BaB6 4.28 g/cm3
-(mp-954) were checked against the Materials Project pages; CaB6 2.44 g/cm3
-(mp-865) was not checked (the page could not be retrieved). Materials Project
-states that its calculated densities are typically underestimated because
-computed cell volumes are overestimated by ~3% (+-6%). Li-doped densities are
-calculated assuming constant unit-cell volume (rho_doped = rho_undoped x
-M_doped / M_undoped; the Ba values were corrected on 2026-12-02, see below).
+The undoped densities are X-ray densities from the lattice parameters of the
+group's own undoped powders (Hirales et al., Inorg. Chem. 65 (2026) 11641;
+a = 4.154, 4.203, 4.268 A for CaB6, SrB6, BaB6): rho = M x 1.66054 / a^3 with
+M(B) = 10.811 g/mol, i.e. 2.4311, 3.4104 and 4.3186 g/cm3 (decided at the
+meeting of 2026-12-03/04; before that the code used the Materials Project values
+2.44, 3.42 and 4.28, which are calculated GGA densities). For comparison, the
+powder-XRD lattice parameters of Chen et al., J. Alloys Compd. 366 (2004) L6
+(4.1514, 4.1953, 4.2618 A) give 2.436, 3.429 and 4.338 g/cm3; the choice
+therefore carries an uncertainty of 0.3-1.3% in the density. The 100% B-10 and
+Li-doped densities keep the unit-cell volume of the undoped natural-boron
+compound and only change the mass of the formula unit:
+rho = rho_undoped x M_new / M_undoped (M(B-10) = 10.013 g/mol; Li mass 0.491 and
+1.245 g/mol per MB6 for 1.0 and 2.5 at%). This rule is supported only partly by
+the literature on isotope effects on lattice constants (no data exist for
+hexaborides; see the project notes).
 
     Material        Density (g/cm3)   n(B-10) (cm^-3)   Notes
-    CaB6            2.4400            1.672e22      natural B
-    SrB6            3.4200            1.613e22      natural B
-    BaB6            4.2800            1.522e22      natural B
-    CaB6_B10        2.3287            8.401e22      100% B-10
-    SrB6_B10        3.3126            8.104e22      100% B-10
-    BaB6_B10        4.1786            7.648e22      100% B-10
-    CaB6_Li1        2.4510            1.672e22      natural B, 1.0 at% Li
-    CaB6_Li25       2.4690            1.672e22      natural B, 2.5 at% Li
-    SrB6_Li1        3.4310            1.613e22      natural B, 1.0 at% Li
-    SrB6_Li25       3.4490            1.613e22      natural B, 2.5 at% Li
-    BaB6_Li1        4.2904            1.522e22      natural B, 1.0 at% Li
-    BaB6_Li25       4.3064            1.522e22      natural B, 2.5 at% Li
-    CaB6_B10_Li1    2.3401            8.401e22      100% B-10, 1.0 at% Li
-    CaB6_B10_Li25   2.3576            8.401e22      100% B-10, 2.5 at% Li
-    SrB6_B10_Li1    3.3236            8.104e22      100% B-10, 1.0 at% Li
-    SrB6_B10_Li25   3.3405            8.104e22      100% B-10, 2.5 at% Li
-    BaB6_B10_Li1    4.1890            7.648e22      100% B-10, 1.0 at% Li
-    BaB6_B10_Li25   4.2050            7.649e22      100% B-10, 2.5 at% Li
-    B10_elem        2.4600            1.479e23      validation film only: elemental B, 100% B-10
-                                                    (density as in Table 3 of Guardiola et al. 2011)
+    CaB6             2.4311         1.666e+22      natural B
+    SrB6             3.4104         1.608e+22      natural B
+    BaB6             4.3186         1.536e+22      natural B
+    CaB6_B10         2.3202         8.370e+22      100% B-10
+    SrB6_B10         3.3033         8.081e+22      100% B-10
+    BaB6_B10         4.2163         7.718e+22      100% B-10
+    CaB6_Li1         2.4425         1.666e+22      natural B, 1.0 at% Li
+    CaB6_Li25        2.4599         1.666e+22      natural B, 2.5 at% Li
+    SrB6_Li1         3.4214         1.608e+22      natural B, 1.0 at% Li
+    SrB6_Li25        3.4382         1.608e+22      natural B, 2.5 at% Li
+    BaB6_Li1         4.3291         1.536e+22      natural B, 1.0 at% Li
+    BaB6_Li25        4.3452         1.536e+22      natural B, 2.5 at% Li
+    CaB6_B10_Li1     2.3316         8.370e+22      100% B-10, 1.0 at% Li
+    CaB6_B10_Li25    2.3490         8.370e+22      100% B-10, 2.5 at% Li
+    SrB6_B10_Li1     3.3143         8.081e+22      100% B-10, 1.0 at% Li
+    SrB6_B10_Li25    3.3312         8.081e+22      100% B-10, 2.5 at% Li
+    BaB6_B10_Li1     4.2268         7.718e+22      100% B-10, 1.0 at% Li
+    BaB6_B10_Li25    4.2429         7.718e+22      100% B-10, 2.5 at% Li
+    B10_elem        2.4600            1.479e23          validation film only: elemental B, 100% B-10
+                                                        (density as in Table 3 of Guardiola et al. 2011)
 
-DENSITIES OF THE 100% B-10 MATERIALS (corrected 2026-12-02)
+DENSITIES OF THE 100% B-10 MATERIALS
 
 The _B10 materials keep the unit-cell volume of the natural-boron compound;
 only the mass of the formula unit changes (6 x 10.013 instead of 6 x 10.811
-g/mol): rho(B-10) = rho(natural) x M(B-10) / M(natural). This gives
-CaB6_B10 2.3287, SrB6_B10 3.3126 and BaB6_B10 4.1786 g/cm3 (Li-doped values in
-the table above). Until commit 26320a3 these materials were built with the
-natural-boron densities (2.44, 3.42, 4.28), which overestimated n(B-10) by
-4.8%, 3.2% and 2.4% and the capture at 3 um by 4.5%, 3.1% and 2.3%. The same
-edit fixes a typo in the Li mass of CaB6_B10_Li1, SrB6_B10_Li1 and
-BaB6_B10_Li1 (0.478 g/mol instead of the 0.491 g/mol used for natural boron).
-All 27 _B10 macros were re-run (684 points, same numbers of events as the
-natural-boron sweeps, 19-column CSVs with the corrected gamma counting) and
-were run once more on 2026-12-03 together with the natural-boron materials
-after the step-function and seed corrections (see ION TRANSPORT SETTINGS AND
-RANDOM SEEDS).
+g/mol): rho(B-10) = rho(natural) x M(B-10) / M(natural). The ranges of the ions
+in micrometres are then the same in the natural and the B-10 compounds. All
+27 _B10 macros use the 19-column CSVs with the corrected gamma counting. The
+Li mass of the B-10 compounds is the same as for natural boron (0.491 and 1.245
+g/mol per MB6).
 
-CORRECTION OF THE BaB6 Li-DOPED DENSITIES (2026-12-02): BaB6_Li1 and BaB6_Li25
-had been built with 4.272 and 4.288 g/cm3, about 0.4% below the constant-volume
-values (4.2904 and 4.3064 g/cm3); the Ca and Sr Li-doped densities already
-followed the rule to 0.03% or better. The two materials were corrected and
-their 6 macros re-run (152 points). After that correction and the complete
-re-run of 2026-12-03 the pooled capture ratio doped/undoped (FilmSlab, all
-thicknesses, natural boron, 1.0 and 2.5 at% Li) is 1.0027 and 1.0038 for Ca,
-1.0000 and 1.0029 for Sr, 1.0031 and 1.0046 for Ba (+-0.0015 each), against the
-analytic expectation of +0.09 to +0.10% and +0.26 to +0.29% (number densities
-of B-10 and Li-6 with sigma = 940 b for Li-6).
+HISTORY OF THE DENSITIES: until 2026-12-03 the code used 2.44 / 3.42 / 4.28 g/cm3
+(natural boron); the Ba value was 1.3% below the X-ray densities of published
+lattice constants. The complete sweep (1368 points) was repeated on 2026-12-04
+with the densities of the table above, so that results of all earlier sweeps
+are obsolete.
 
 LITHIUM DOPING MODEL
 
@@ -154,50 +149,44 @@ reaction Li-6(n,t)alpha. This channel is counted as a capture and its alpha
 is scored as an alpha; the triton is tracked and its energy deposit in the
 film falls into OtherFilmEdep (see LIMITATIONS).
 
-KEY FINDING ON LITHIUM DOPING (all 1368 points re-run on 2026-12-03 with
-fine ion steps and independent seeds)
+KEY FINDING ON LITHIUM DOPING (all 1368 points of the 2026-12-04 sweep: fine ion
+steps, independent seeds, densities of Hirales 2026, constant cell volume)
 
-At 1.0-2.5 at% Li the capture probability changes by <= 0.4% (analytic
-expectation with Li-6, 940 b, +0.10% and +0.27% for natural boron), and the
-B-10 dilution is not the cause of any efficiency change. Ratios doped/undoped,
-pooled over thickness (inverse-variance mean per cation, then over the three
-cations; errors are statistical and now independent, see RANDOM SEEDS):
+At 1.0-2.5 at% Li the capture probability changes by <= 0.2% (analytic
+expectation including Li-6, sigma = 940 b: +0.10% and +0.27% for natural
+boron), so B-10 dilution is not the cause of any efficiency change. Changes
+versus the undoped material, pooled over thickness (inverse-variance mean per
+cation, then over the three cations; errors are statistical and independent; the
+analytic model, Bragg additivity of elemental stopping powers, is in
+parentheses; analysis/ files dopaje_Li_agregado_v4.csv):
 
-    natural boron, 2.5 at% Li:   capture      +0.37 +- 0.09%  (model +0.27%)
-                                 ideal readout -1.25 +- 0.40%
-                                 PIN total      -0.16 +- 0.35%
-                                 PIN, ion-triggered -0.89 +- 0.36%
-    natural boron, 1.0 at% Li:   capture      +0.19 +- 0.09%  (model +0.10%)
-                                 ideal readout -0.79 +- 0.40%
-                                 PIN total      -0.23 +- 0.35%
-    100% B-10,    2.5 at% Li:    capture      +0.00 +- 0.02%  (model +0.04%)
-                                 ideal readout -1.00 +- 0.21%
-                                 PIN total      -0.96 +- 0.16%
-                                 PIN, ion-triggered -1.14 +- 0.17%
-    100% B-10,    1.0 at% Li:    ideal readout -0.38 +- 0.21%
-                                 PIN total      -0.45 +- 0.16%
+    natural boron, 2.5 at%:  capture +0.17 +- 0.16% (+0.27)   ideal readout -1.32 +- 0.55% (-0.97)
+                             PIN total (>300 keV) -0.70 +- 0.51% (-1.22)   PIN ion-triggered -1.61 +- 0.51% (-1.22)
+    natural boron, 1.0 at%:  capture -0.04 +- 0.16% (+0.10)   ideal readout -1.07 +- 0.55% (-0.39)
+                             PIN total -0.56 +- 0.51% (-0.49)   PIN ion-triggered -0.93 +- 0.51% (-0.49)
+    100% B-10,    2.5 at%:   capture +0.09 +- 0.06% (+0.05)   ideal readout -0.87 +- 0.26% (-1.00)
+                             PIN total -1.11 +- 0.24% (-1.24)   PIN ion-triggered -1.32 +- 0.24% (-1.24)
+    100% B-10,    1.0 at%:   capture +0.03 +- 0.06% (+0.02)   ideal readout -0.40 +- 0.26% (-0.39)
+                             PIN total -0.57 +- 0.24% (-0.49)   PIN ion-triggered -0.64 +- 0.24% (-0.49)
 
 The decrease of the readout of about 1% at 2.5 at% is what the density
 assumption alone predicts. With the constant-lattice rule the Li-doped material
 is 0.2-1.2% denser, so the ion ranges are shorter by about the same fraction
-(range ~ 1/density). An analytic straight-track model (same model as in
-Guardiola et al. 2011, Eqs. 2.1-2.6, summed over alpha and Li-7 and over the
-two branches) with ranges recomputed for each composition by Bragg additivity
-of elemental stopping powers (CATIMA, mass-fraction weighted) gives, for the
-ideal readout at 2.5 at%: -1.06% (natural) and -1.03% (B-10); simulated:
--1.25 +- 0.40% and -1.00 +- 0.21%. At 1.0 at% the model gives -0.42% and -0.41%
-against -0.79 +- 0.40% and -0.38 +- 0.21%. Every cation x enrichment x dose
-combination is within 1.9 sigma of the model. The effective alpha escape range
-is 0.4-1.5% shorter at 2.5 at% (+-0.9% natural, +-0.5% B-10), against -1.1 to
--1.3% expected from Bragg additivity of the stopping powers. The result therefore follows from the
-assumed unit cell; it is not an independent test of Li incorporation. Because
-the sign and size depend on that assumption (a Li atom that did not add mass
-to the cell would change nothing), the doping variants are a sensitivity
-study, not a prediction for a specific crystal. Li-6 captures also emit no Li-7
-and no 478 keV gamma: the Li-7 deficit per capture is 0.0011 (1.0 at%) and
-0.0027 (2.5 at%) in natural boron, as predicted (0.0011, 0.0027); the gamma
-emission is 0.936 and 0.934 per capture instead of 0.937. Li doping is not an
-effective lever for improving neutron detection efficiency in hexaborides.
+(range ~ 1/density). The analytic straight-track model (Guardiola et al. 2011,
+Eqs. 2.1-2.6, summed over alpha and Li-7 and over the two branches, products of
+B-10 only) agrees with every cation x enrichment x dose combination within about
+1.3 sigma. With natural boron the noise (0.5%) does not resolve effects of 1%;
+with B-10 (0.25%) the effect is seen and agrees with the model. The result
+follows from the assumed unit cell; it is not an independent test of Li
+incorporation. Because the sign and size depend on that assumption (a Li atom
+that did not add mass to the cell would change nothing), the doping variants
+are a sensitivity study, not a prediction for a specific crystal. The Li levels
+measured by Hirales et al. (2026) are 3-7 times lower than the simulated ones.
+Li-6 captures emit no Li-7 and no 478 keV gamma: the gamma emission per capture
+falls by 0.0015 (1.0 at%) and 0.0030 (2.5 at%) in natural boron (mean of the
+three cations), against 0.0010 and 0.0026 expected from the Li-6 capture
+fraction (0.11% and 0.27%, sigma = 940 b). Li doping is not an effective lever
+for improving neutron detection efficiency in hexaborides.
 
 Note on CATIMA: when the Li-doped compositions were given to CATIMA as one
 compound with a fractional stoichiometry (pycatima 1.982), its stopping power
@@ -237,7 +226,8 @@ PracticalPIN
 
     The Al anode and p++ Si absorb part of the alpha before it reaches
     the active volume. The scored quantity is the fraction of events
-    depositing more than 100 keV in the ActiveSi.
+    depositing more than the threshold in the ActiveSi (reference 300 keV;
+    the 100 keV counts are also stored).
 
 The world volume is sized from the film thickness, and the neutron is
 launched from the upstream face of the world, so the source stays correctly
@@ -510,17 +500,18 @@ Invariant: Emitted >= Escaped >= Forward ~= ToSensor
 ANALYSIS SCRIPTS
 --------------------------------------------------------------------------------
 
-All figure scripts plot natural boron only (the 100% B-10 materials are not
-used in the paper and are no longer drawn). plot_gamma_branch.py has three
-panels; the others have one. Line style encodes dopant: solid = undoped,
-dotted = 1.0 at% Li, dash-dot = 2.5 at% Li. In the *_combined.py figures the
-open markers carry no meaning (leftover from the removed enrichment legend).
+All figure scripts draw two panels: natural boron (19.9% B-10, left) and 100% B-10
+(right) (plot_gamma_branch.py: natural boron only, three panels). Line style
+encodes dopant: solid = undoped, dotted = 1.0 at% Li, dash-dot = 2.5 at% Li.
+The PIN scripts use the threshold PIN_THRESHOLD_KEV = 300 keV defined in
+hexdata.py (the 100 keV columns stay in summary_all.csv for comparison).
 
 make_summary.py
     Builds analysis/summary_all.csv (one row per material x geometry x
-    thickness) from output/ntuple. Natural-boron materials only; --all adds
-    the 100% B-10 materials. Includes gamma478_interacted_frac (column 18 of
-    the ntuple) and mean_other_edep_per_capture_keV.
+    thickness) from output/ntuple. All 18 materials by default (--natural
+    keeps only natural boron). Includes gamma478_interacted_frac (column 18 of
+    the ntuple), mean_other_edep_per_capture_keV, pin_eff_gt100keV and
+    pin_eff_gt300keV (with errors).
 
 SWEEP SCRIPTS (vs thickness):
 
@@ -557,10 +548,11 @@ plot_direct_residual.py
     physical.
 
 plot_pin_efficiency.py
-    ActiveSi detection efficiency (deposit > 100 keV) vs thickness.
-    PracticalPIN. PIN/ideal readout is ~0.79 at 3-10 um: ~8% of the
-    products are lost in the front stack and ~18% of the rest fall below the
-    100 keV threshold. Curve saturates into a plateau above 3-4 um.
+    ActiveSi detection efficiency (deposit > 300 keV) vs thickness.
+    PracticalPIN. PIN/ideal readout is ~0.57-0.59 on the plateau 4-10 um
+    (~8% of the products are lost in the front stack and ~25% of the rest fall
+    below the 300 keV threshold). Curve saturates into a plateau above 3-4 um
+    (natural boron) and has a maximum at 2.5-3 um (B-10).
 
 BAR CHART SCRIPTS (at fixed 3 um):
 
@@ -573,148 +565,143 @@ plot_readout_barplot.py
 
 plot_pin_barplot.py
     ActiveSi detection efficiency for all 18 materials at 3 um.
-    PracticalPIN, 100 keV threshold.
+    PracticalPIN, 300 keV threshold.
 
 
 --------------------------------------------------------------------------------
 RESULTS SUMMARY
---------------------------------------------------------------------------------
 
-All results: natural boron unless noted. 200,000 events per point
-(500,000 for PracticalPIN). Produced on 2026-12-03 with fine ion steps and
-independent seeds; the earlier numbers are obsolete. Errors are binomial.
+All results come from the sweep of 2026-12-04 (densities of Hirales 2026, fine
+ion steps, independent seeds; 200,000 events per point, 500,000 for
+PracticalPIN; errors are binomial). Natural boron / 100% B-10. Earlier numbers
+are obsolete. Tables: tabla_3um_18_materiales_v4.csv, maximos_y_mesetas_v4.csv.
 
-CAPTURE AT 3 um (FilmSlab):
+CAPTURE AT 3 um (FilmSlab), %:
 
-    CaB6: 1.89%    CaB6_B10: 9.37%
-    SrB6: 1.82%    SrB6_B10: 9.02%
-    BaB6: 1.74%    BaB6_B10: 8.43%
+    CaB6: 1.908 +- 0.031   CaB6_B10: 9.346 +- 0.065
+    SrB6: 1.879 +- 0.030   SrB6_B10: 8.914 +- 0.064
+    BaB6: 1.719 +- 0.029   BaB6_B10: 8.561 +- 0.063
 
-The statistical error of each value is +-0.03% (natural) and +-0.06-0.07%
-(B-10). A single 3 um point has 1.6% noise in natural boron; compare the
-doped variants with curves pooled over thickness (see KEY FINDING ON LITHIUM
-DOPING).
+At 110 um: 50.90 / 49.54 / 48.07 (+-0.11) and 97.16 / 96.71 / 96.28 (+-0.04).
+A single 3 um point has 1.6% noise in natural boron; compare the doped
+variants with curves pooled over thickness (see KEY FINDING ON LITHIUM DOPING).
 
-PRODUCTS REACHING IDEAL READOUT AT 3 um (FilmOnSi):
+PRODUCTS REACHING IDEAL READOUT AT 3 um (FilmOnSi), %:
 
-    CaB6: 0.95%    CaB6_B10: 4.61%
-    SrB6: 0.87%    SrB6_B10: 4.19%
-    BaB6: 0.81%    BaB6_B10: 3.75%
+    CaB6: 0.922 +- 0.021   CaB6_B10: 4.531 +- 0.048
+    SrB6: 0.942 +- 0.022   SrB6_B10: 4.222 +- 0.046
+    BaB6: 0.794 +- 0.020   BaB6_B10: 3.750 +- 0.043
 
-Maximum of the sweep (best point, natural boron): 1.02% (CaB6), 0.93% (SrB6),
-0.82% (BaB6), at 5, 5 and 6 um. The thicknesses whose value lies within one
-standard deviation of the best point are 5 um (CaB6), 3.5-5 um (SrB6) and 3-9
-um (BaB6): the maximum is flat within the noise. The optimum is set by the ion ranges (alpha 3.6-4.1 um
-effective), not by the capture cross section. Enrichment changes the yield and
-shifts the maximum towards 3-4 um (B-10: 4.0 um CaB6, 4.0 um SrB6, 3.5 um BaB6).
+Plateau 4-10 um (weighted mean): natural 0.955 / 0.882 / 0.781 (+-0.008),
+B-10 4.162 / 3.806 / 3.433 (+-0.017). Maximum of the sweep (best point):
+natural 1.014 +- 0.023 (CaB6), 0.942 +- 0.022 (SrB6), 0.826 +- 0.020 (BaB6);
+B-10 4.630, 4.254, 3.750 (+-0.043-0.048). The maximum is flat within the noise
+(thickness at the best point 7.0, 3.0, 3.5 um in natural boron; within one sigma
+3.5-7, 3-3.5, 3.5-5 um): report the plateau, not the thickness of the maximum.
+The optimum is set by the ion ranges (alpha 3.6-4.1 um effective), not by the
+capture cross section.
 
-PRACTICAL PIN EFFICIENCY AT 3 um (PracticalPIN, >100 keV):
+PRACTICAL PIN EFFICIENCY (PracticalPIN, deposit > 300 keV, all triggers), %:
 
-    CaB6: 0.74%    CaB6_B10: 3.54%
-    SrB6: 0.70%    SrB6_B10: 3.23%
-    BaB6: 0.62%    BaB6_B10: 2.95%
+    at 3 um:  CaB6 0.551   SrB6 0.524   BaB6 0.486   (+-0.010)
+              CaB6_B10 2.607   SrB6_B10 2.439   BaB6_B10 2.221   (+-0.022)
+    plateau 4-10 um (weighted mean):
+              natural 0.542 / 0.502 / 0.461 (+-0.003)
+              B-10    2.361 / 2.173 / 1.980 (+-0.007)
+    same plateau with a 100 keV threshold: natural 0.743 / 0.696 / 0.636,
+    B-10 3.261 / 3.031 / 2.767.
 
-Plateau of the PIN efficiency, 4-10 um, natural boron, weighted mean: CaB6
-0.749 +- 0.004%, SrB6 0.689 +- 0.004%, BaB6 0.637 +- 0.004% (B-10: 3.26, 3.02,
-2.78%, +-0.008%).
+PIN(300 keV)/ideal readout on the plateau: 0.567 / 0.570 / 0.590 (natural),
+0.567 / 0.571 / 0.577 (B-10).
 
-PIN/ideal readout is 0.76-0.87 at 3, 6 and 10 um (mean 0.79; readout and PIN
-come from different runs, single points scatter by 2-3%): the front stack
-transmits ~0.92 of the products (0.89-0.96) and ~0.82 (0.81-0.84) of those
-deposit more than 100 keV.
+478 KEV GAMMA BRANCH (FilmSlab, 2026-12-04 sweep):
 
-478 KEV GAMMA BRANCH (natural boron, 2026-12-03 sweep):
-
-    Emission:    0.937 per capture, flat in thickness (CaB6 0.9375, SrB6
-                 0.9374, BaB6 0.9374); 0.936 at 1.0 at% Li and 0.934 at
-                 2.5 at% Li (Li-6 captures emit no 478 keV gamma)
+    Emission:    0.9378 / 0.9376 / 0.9373 per capture in natural boron
+                 (Ca / Sr / Ba, +-0.0003) and 0.9370 / 0.9367 / 0.9370 in B-10,
+                 flat in thickness; falls by 0.0015 (1.0 at% Li) and 0.0030
+                 (2.5 at% Li) because Li-6 captures emit none
     Interaction: fraction of the emitted gammas that interact inside the
-                 film at 110 um: 0.63%, 0.82%, 1.19% (Ca, Sr, Ba)
+                 film at 110 um: 0.61%, 0.86%, 1.18% (Ca, Sr, Ba)
 
 The simulated interaction agrees with the NIST XCOM total attenuation
-(coherent scattering included): scale factors fitted at 12-110 um 1.031 +-
-0.024, 0.985 +- 0.020, 1.002 +- 0.017 (Ca, Sr, Ba). The film is practically
-transparent to the capture gamma, but not exactly: 99.4%, 99.2% and 98.8% of
-the emitted gammas leave a 110 um film without interacting.
+(coherent scattering included) with scale factors of 0.97 +- 0.02, 1.01 +- 0.02
+and 0.98 +- 0.02 (Ca, Sr, Ba; thicknesses >= 1 um, counting errors, sigma = 3867.12
+b). The film is practically transparent to the capture gamma, but not exactly:
+99.4%, 99.2% and 98.9% of the emitted gammas leave a 110 um film without
+interacting (natural boron).
 
-Triggers with no ion crossing the front stack in PracticalPIN (threshold
-100 keV, natural boron) are 1.4-1.8% of all triggers at 3 um and 6-8.5% at 10
-um.
-
-THRESHOLD DEPENDENCE OF THE PIN EFFICIENCY (2026-12-03 sweep, thresholds 20-600
-keV applied to SensorEdep_keV of the existing CSVs, plateau 4-10 um, natural
-boron, Ca / Sr / Ba): the efficiency of the events with an ion crossing the
-stack falls from 0.718 / 0.658 / 0.607% at 100 keV to 0.542 / 0.496 / 0.459% at
-300 keV (-24.4 / -24.6 / -24.3%; B-10: -24.5 / -25.1 / -24.8%); the analytic
-model with the Al/Si stack gives -24.7%, and the simulation/model ratio of these
-events is 0.99-1.05. Including all triggers the fall is 27%. A 300 keV
-threshold removes 89-90% of the triggers without an ion (82-94% depending on
-material and thickness); their energy spectrum ends at the Compton edge of the
-478 keV gamma (311 keV). All captures among them carry a 478 keV gamma. A
-separate ~5% (natural boron) or ~1% (B-10) of the no-ion triggers are events
-without a capture in the film, 62-109 per 3.5e6 neutrons in all six undoped
-materials; their origin (neutron interactions in the Si or Al?) was not
-identified. Script: analysis/pin_threshold_sweep.py (reads the merged CSVs of the 18
-materials and writes umbral_barrido_PIN_v3.csv and espectro_sensor_PIN_v3.csv
-to ~/.claude-science-scratch/).
+THRESHOLD DEPENDENCE OF THE PIN EFFICIENCY (thresholds 20-600 keV applied to
+SensorEdep_keV of the existing CSVs, plateau 4-10 um; umbral_PIN_resumen_v4.csv):
+the efficiency of the events with an ion crossing the stack falls from 0.712 /
+0.663 / 0.605% at 100 keV to 0.538 / 0.500 / 0.458% at 300 keV in natural boron
+(-24.4 / -24.6 / -24.4%; B-10: -24.6 / -25.0 / -25.0%); the analytic model with
+the Al/Si stack gives -24.8 / -24.7 / -24.7% (natural) and -25.1 / -25.0 /
+-24.9% (B-10). Including all triggers the fall is 27.1-28.4%. Triggers with no
+ion crossing the stack (100 keV) are 4.2 / 4.8 / 4.9% of all triggers in natural
+boron (4.3-5.1% in B-10); a 300 keV threshold removes 89 / 90 / 87% of them
+(91-92% in B-10); their energy spectrum ends at the Compton edge of the 478 keV
+gamma (311 keV). All captures among them carry a 478 keV gamma. A separate part
+of the no-ion triggers (5.7 / 7.6 / 6.4% of them in natural boron, 0.9-1.2% in
+B-10) are events without a capture in the film; their origin (neutron
+interactions in the Si or Al?) was not identified. Script:
+analysis/pin_threshold_sweep.py (reads the merged CSVs of the 18 materials and
+writes umbral_barrido_PIN_v4.csv and espectro_sensor_PIN_v4.csv to
+~/.claude-science-scratch/).
 
 DIRECT IONISATION BY THE NEUTRON:
 
     The energy deposited in events with no capture is 2.4e-6 of the total
-    film deposit over all 18 materials (5.8e-6 in the natural-boron
-    materials alone; the largest single no-capture event deposits 953 keV and
-    was not investigated): direct ionisation by the neutron is negligible. (The
-    identity residual under OUTPUT COLUMNS does not measure this.)
-
+    film deposit over all 18 materials (7.0e-6 in the natural-boron
+    materials alone; the largest single no-capture event deposits 3.3 MeV and
+    was not investigated): direct ionisation by the neutron is negligible.
+    (The identity residual under OUTPUT COLUMNS does not measure this.)
 
 --------------------------------------------------------------------------------
 VALIDATION
 --------------------------------------------------------------------------------
 
 1) Capture probability. Analytic model: P = 1 - exp(-Sigma * t), Sigma =
-n(B-10) * sigma. For CaB6 natural boron (n(B-10) = 1.672e22 cm^-3):
-
-    Thickness    Simulated (+-)     Analytic, 3840 b   Analytic, 3863 b
-    0.1 um       0.060% (0.005)     0.064%             0.065%
-    10 um        6.22%  (0.05)      6.218%             6.254%
-    50 um        27.72% (0.10)      27.46%             27.60%
-    110 um       50.88% (0.11)      50.65%             50.86%
-
-3863 b is 3840 b scaled by 1/v from 25.3 to 25 meV (3840 x sqrt(25.3/25)),
-the energy of the beam. Over the six undoped materials (180 points) the
-observed/predicted capture at 3863 b is 1.003 +- 0.002 (natural, 1-10 um),
-1.002 +- 0.001 (B-10, 1-10 um) and 1.000 +- 0.0002 (B-10, >= 40 um); chi2 =
-204 for 180 points. A fit of sigma_eff gives 3868.7 +- 1.5 b (six materials,
-chi2/ndf = 189.9/179), 3869.1 +- 2.9 b (three natural, 87.2/89) and 3868.6 +-
-1.8 b (three B-10, 102.6/89); with 3840 b the six give chi2 = 538. The fitted
-value is 0.15% above 3863 b, smaller than the rounding of the quoted 3840 b
-(three significant figures). The cross section actually used by the
-simulation can be read from the data file: G4NDL 4.7.1 obtains its neutron
-cross sections and final states from JEFF-3.3 (README.old3 of the data set;
-Plompen et al., Eur. Phys. J. A 56 (2020) 181; conversion described in
-Mendoza et al., IEEE Trans. Nucl. Sci. 61 (2014) 2357). The B-10(n,alpha)
-cross section (Inelastic/F27/5_10_Boron.z, MT 107) is 3842.6 b at 25.3 meV and
-3865.5 b at 25 meV (log-log interpolation; 3866.0 b by linear interpolation).
-The fitted 3868.7 +- 1.5 b is 2.7-3.2 b (1.8-2.1 sigma) above that value.
-The 3840 b value is quoted, e.g., in Table 1 of Guardiola et al., JINST 6
-(2011) T09001, who take it from a textbook (secondary source); the primary
-source of the data used here is the JEFF-3.3 evaluation.
+n(B-10) * sigma. The reference cross section is the evaluated standard of
+Carlson et al., Nucl. Data Sheets 148 (2018) 143, Tables XIII-XIV:
+sigma(B-10(n,alpha)) = 3844.121 b +- 0.82% at 0.0253 eV (ENDF/B-VIII.0 data
+file: 3844.15 b), scaled by 1/v to the beam energy of 25 meV:
+3844.121 x sqrt(25.3/25) = 3867.12 b. (The textbook value 3840 b, Knoll p. 507
+and Guardiola et al. 2011, Table 1, is a secondary source.) Fitting sigma_eff to
+the six undoped materials (180 points) gives 3867.5 +- 1.5 b (chi2/ndf =
+191.0/179), 3873.5 +- 2.9 b (three natural, 96.8/89) and 3865.1 +- 1.8 b (three
+B-10, 88.3/89); with the fixed 3867.12 b the six give chi2 = 191.0 and with 3840
+b chi2 = 509.2. The observed/predicted capture (3867.12 b) is 0.998-1.007 at
+1-10 um, 1.000-1.007 at 12-30 um and 0.9998-1.0024 at >= 40 um. The cross
+section actually used by the simulation can be read from the data file: G4NDL
+4.7.1 obtains its neutron cross sections and final states from JEFF-3.3
+(README.old3 of the data set; Plompen et al., Eur. Phys. J. A 56 (2020) 181;
+conversion described in Mendoza et al., IEEE Trans. Nucl. Sci. 61 (2014) 2357).
+The B-10(n,alpha) cross section (Inelastic/F27/5_10_Boron.z, MT 107) is 3842.6 b
+at 25.3 meV and 3865.5 b at 25 meV (log-log interpolation; 3866.0 b by linear
+interpolation). The fitted 3867.5 +- 1.5 b is 2.0 b (1.3 sigma) above that
+value and 0.4 b above the scaled ENDF/B-VIII.0 standard.
 
 2) Ion transport. The ideal-readout efficiency was compared with the standard
 straight-track model (Guardiola et al. 2011, Eqs. 2.1-2.6, attributed there to
-McGregor et al., NIM A 500 (2003) 272), summed over alpha and Li-7 and over both
-branches (93.7/6.3%), with ion ranges from CATIMA (pycatima 1.982, CSDA). The
-model is a stand-in with an uncertainty of about 3-5% in the ranges
-(CATIMA is not a refereed code; against the SRIM ranges published by
+McGregor et al., NIM A 500 (2003) 272, Eqs. 18a and 19), summed over alpha and
+Li-7 and over both branches (93.7/6.3%), with ion ranges from CATIMA (pycatima
+1.982, CSDA) and Bragg additivity of the elemental stopping powers (per-gram
+stopping of B-10 scaled by M(natural)/M(B-10)); only the B-10 reaction products
+are modelled. The model is a stand-in with an uncertainty of about 3-5% in
+the ranges (CATIMA is not a refereed code; against the SRIM ranges published by
 Guardiola et al. it differs by 1.4-2.8% for alpha and 4.8-10% for Li-7). The
-mean simulated/analytic ratio over 1-10 um is 1.01, 1.05 and 1.02 for CaB6, SrB6
-and BaB6 (natural boron) and 1.03, 1.05 and 1.02 for the B-10 materials
-(individual points 0.99-1.11). The effective escape
-ranges fitted to the simulation (alpha 4.07, 3.79, 3.63 um; Li-7 2.08, 1.96,
-1.84 um for Ca, Sr, Ba) are 0.98-1.00 (alpha) and 1.02-1.06 (Li-7) of the
-CATIMA branch-weighted CSDA ranges. For the PIN (own extension of the model
-with the Al/Si stack and the 100 keV threshold; not published as such) the
-ratio simulation/model for the ion-triggered efficiency is 0.98-1.05.
+mean simulated/analytic ratio over 1-10 um is 0.976 +- 0.006, 1.017 +- 0.007
+and 0.973 +- 0.007 for CaB6, SrB6 and BaB6 (natural boron) and 0.982, 1.003 and
+0.975 (+-0.003) for the B-10 materials. These ratios belong to the model
+rebuilt on 2026-12-04 and are not comparable with those of earlier versions
+of this file. The effective escape ranges fitted to the simulation (alpha
+4.097, 3.823, 3.616 um; Li-7 2.072, 1.972, 1.817 um for Ca, Sr, Ba; fit with a 2%
+systematic floor; rangos_efectivos_v4.csv) are 0.95-0.97 (alpha) and 0.96-1.01
+(Li-7) of the CATIMA branch-weighted CSDA ranges. For the PIN (own extension of
+the model with the Al/Si stack and the threshold; not published as such) the
+ratio simulation/model for the ion-triggered efficiency at 300 keV over 4-10 um
+is 0.987 / 1.030 / 1.038 (natural, +-0.006-0.007) and 0.996 / 1.028 / 1.023
+(B-10, +-0.003).
 
 3) Elemental B-10 film on ideal Si (B10_elem, 2.46 g/cm3; 1e6 events per
 thickness, 0.25-10 um), compared with the model with the same thresholds and
@@ -739,9 +726,10 @@ mg/cm2) coincides with their Eq. 2.5 taken literally, which contains one
 range only (alpha only); adding the Li-7 branch gives the 6.3% found here. The
 reasons for their MCNPX and Geant4 values were not investigated.
 
-4) Statistical independence. After the seed correction the residuals of the
-capture sweeps of different materials are uncorrelated (mean correlation
-0.008; see RANDOM SEEDS).
+4) Statistical independence. With the 2026-12-04 seeds (offset 5000, all
+distinct) the residuals of the capture sweeps of different materials are
+uncorrelated: mean pairwise correlation 0.003, sd 0.180 (0.183 expected for
+independent data).
 
 Internal consistency checks (all built into analysis scripts):
 
@@ -815,6 +803,9 @@ LIMITATIONS
 
   - The Li-doping variants assume that Li adds mass at constant lattice
     volume. The ~1% decrease of the readout follows from that assumption.
+    The simulated levels (1.0 and 2.5 at% = 1 Li per 100 atoms, x = 0.0707 and
+    0.1795 per MB6) are 3-7 times higher than the measured ones (Hirales 2026);
+    whether the measured x is Li per formula unit is not confirmed.
 
   - The ion step function was tuned on projected ranges in silicon (0.84 MeV
     Li-7 and 1.47 MeV alpha) and checked on elemental B-10 films; it was
@@ -837,7 +828,8 @@ LIMITATIONS
     No angular or energy spread.
 
   - No detector electronics. No noise, no charge collection model. PIN
-    efficiency applies a fixed 100 keV threshold but does not model noise
+    efficiency applies a fixed threshold (300 keV in the analysis, 100 keV in
+    the columns kept for comparison) but does not model noise
     or charge trapping.
 
   - No scintillation. Optical photon production is not modelled. Input

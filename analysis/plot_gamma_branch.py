@@ -49,11 +49,11 @@ def extract(df):
 NA = 6.02214e23
 M_B_NAT = 10.811
 F_B10 = 0.199                 # natural abundance of B-10
-SIGMA_EFF = 3869e-24          # cm2, pooled fit to these sweeps (not a library value)
+SIGMA_EFF = 3867.12e-24         # cm2: Carlson 2018 standard 3844.121 b x sqrt(25.3/25)
 FILM = {  # name: (density g/cm3 [HexaborideMaterials.cc], molar mass, XCOM mu/rho cm2/g)
-    'CaB6': (2.44, 40.078 + 6 * M_B_NAT, 0.08532),
-    'SrB6': (3.42, 87.62 + 6 * M_B_NAT, 0.08492),
-    'BaB6': (4.28, 137.327 + 6 * M_B_NAT, 0.09694),
+    'CaB6': (2.4311, 40.078 + 6 * M_B_NAT, 0.08532),
+    'SrB6': (3.4104, 87.62 + 6 * M_B_NAT, 0.08492),
+    'BaB6': (4.3186, 137.327 + 6 * M_B_NAT, 0.09694),
 }
 
 

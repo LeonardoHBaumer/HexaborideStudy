@@ -12,122 +12,122 @@
 /detector/setGeometry  FilmOnSi
 
 /detector/setThickness 0.1 um
-/random/setSeeds 69102090 5472130
+/random/setSeeds 569117090 45067130
 /run/beamOn 200000
 
 /detector/setThickness 0.2 um
-/random/setSeeds 69202093 5480049
+/random/setSeeds 569217093 45075049
 /run/beamOn 200000
 
 /detector/setThickness 0.3 um
-/random/setSeeds 69302096 5487968
+/random/setSeeds 569317096 45082968
 /run/beamOn 200000
 
 /detector/setThickness 0.5 um
-/random/setSeeds 69402099 5495887
+/random/setSeeds 569417099 45090887
 /run/beamOn 200000
 
 /detector/setThickness 0.7 um
-/random/setSeeds 69502102 5503806
+/random/setSeeds 569517102 45098806
 /run/beamOn 200000
 
 /detector/setThickness 1 um
-/random/setSeeds 69602105 5511725
+/random/setSeeds 569617105 45106725
 /run/beamOn 200000
 
 /detector/setThickness 1.5 um
-/random/setSeeds 69702108 5519644
+/random/setSeeds 569717108 45114644
 /run/beamOn 200000
 
 /detector/setThickness 2 um
-/random/setSeeds 69802111 5527563
+/random/setSeeds 569817111 45122563
 /run/beamOn 200000
 
 /detector/setThickness 2.5 um
-/random/setSeeds 69902114 5535482
+/random/setSeeds 569917114 45130482
 /run/beamOn 200000
 
 /detector/setThickness 3 um
-/random/setSeeds 70002117 5543401
+/random/setSeeds 570017117 45138401
 /run/beamOn 200000
 
 /detector/setThickness 3.5 um
-/random/setSeeds 70102120 5551320
+/random/setSeeds 570117120 45146320
 /run/beamOn 200000
 
 /detector/setThickness 4 um
-/random/setSeeds 70202123 5559239
+/random/setSeeds 570217123 45154239
 /run/beamOn 200000
 
 /detector/setThickness 5 um
-/random/setSeeds 70302126 5567158
+/random/setSeeds 570317126 45162158
 /run/beamOn 200000
 
 /detector/setThickness 6 um
-/random/setSeeds 70402129 5575077
+/random/setSeeds 570417129 45170077
 /run/beamOn 200000
 
 /detector/setThickness 7 um
-/random/setSeeds 70502132 5582996
+/random/setSeeds 570517132 45177996
 /run/beamOn 200000
 
 /detector/setThickness 8 um
-/random/setSeeds 70602135 5590915
+/random/setSeeds 570617135 45185915
 /run/beamOn 200000
 
 /detector/setThickness 9 um
-/random/setSeeds 70702138 5598834
+/random/setSeeds 570717138 45193834
 /run/beamOn 200000
 
 /detector/setThickness 10 um
-/random/setSeeds 70802141 5606753
+/random/setSeeds 570817141 45201753
 /run/beamOn 200000
 
 /detector/setThickness 12 um
-/random/setSeeds 70902144 5614672
+/random/setSeeds 570917144 45209672
 /run/beamOn 200000
 
 /detector/setThickness 14 um
-/random/setSeeds 71002147 5622591
+/random/setSeeds 571017147 45217591
 /run/beamOn 200000
 
 /detector/setThickness 16 um
-/random/setSeeds 71102150 5630510
+/random/setSeeds 571117150 45225510
 /run/beamOn 200000
 
 /detector/setThickness 18 um
-/random/setSeeds 71202153 5638429
+/random/setSeeds 571217153 45233429
 /run/beamOn 200000
 
 /detector/setThickness 20 um
-/random/setSeeds 71302156 5646348
+/random/setSeeds 571317156 45241348
 /run/beamOn 200000
 
 /detector/setThickness 25 um
-/random/setSeeds 71402159 5654267
+/random/setSeeds 571417159 45249267
 /run/beamOn 200000
 
 /detector/setThickness 30 um
-/random/setSeeds 71502162 5662186
+/random/setSeeds 571517162 45257186
 /run/beamOn 200000
 
 /detector/setThickness 40 um
-/random/setSeeds 71602165 5670105
+/random/setSeeds 571617165 45265105
 /run/beamOn 200000
 
 /detector/setThickness 50 um
-/random/setSeeds 71702168 5678024
+/random/setSeeds 571717168 45273024
 /run/beamOn 200000
 
 /detector/setThickness 70 um
-/random/setSeeds 71802171 5685943
+/random/setSeeds 571817171 45280943
 /run/beamOn 200000
 
 /detector/setThickness 90 um
-/random/setSeeds 71902174 5693862
+/random/setSeeds 571917174 45288862
 /run/beamOn 200000
 
 /detector/setThickness 110 um
-/random/setSeeds 72002177 5701781
+/random/setSeeds 572017177 45296781
 /run/beamOn 200000
 

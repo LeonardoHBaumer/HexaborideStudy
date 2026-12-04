@@ -12,66 +12,66 @@
 /detector/setGeometry  PracticalPIN
 
 /detector/setThickness 1 um
-/random/setSeeds 109703308 8687244
+/random/setSeeds 609718308 48282244
 /run/beamOn 500000
 
 /detector/setThickness 1.5 um
-/random/setSeeds 109803311 8695163
+/random/setSeeds 609818311 48290163
 /run/beamOn 500000
 
 /detector/setThickness 2 um
-/random/setSeeds 109903314 8703082
+/random/setSeeds 609918314 48298082
 /run/beamOn 500000
 
 /detector/setThickness 2.5 um
-/random/setSeeds 110003317 8711001
+/random/setSeeds 610018317 48306001
 /run/beamOn 500000
 
 /detector/setThickness 3 um
-/random/setSeeds 110103320 8718920
+/random/setSeeds 610118320 48313920
 /run/beamOn 500000
 
 /detector/setThickness 3.5 um
-/random/setSeeds 110203323 8726839
+/random/setSeeds 610218323 48321839
 /run/beamOn 500000
 
 /detector/setThickness 4 um
-/random/setSeeds 110303326 8734758
+/random/setSeeds 610318326 48329758
 /run/beamOn 500000
 
 /detector/setThickness 4.5 um
-/random/setSeeds 110403329 8742677
+/random/setSeeds 610418329 48337677
 /run/beamOn 500000
 
 /detector/setThickness 5 um
-/random/setSeeds 110503332 8750596
+/random/setSeeds 610518332 48345596
 /run/beamOn 500000
 
 /detector/setThickness 5.5 um
-/random/setSeeds 110603335 8758515
+/random/setSeeds 610618335 48353515
 /run/beamOn 500000
 
 /detector/setThickness 6 um
-/random/setSeeds 110703338 8766434
+/random/setSeeds 610718338 48361434
 /run/beamOn 500000
 
 /detector/setThickness 6.5 um
-/random/setSeeds 110803341 8774353
+/random/setSeeds 610818341 48369353
 /run/beamOn 500000
 
 /detector/setThickness 7 um
-/random/setSeeds 110903344 8782272
+/random/setSeeds 610918344 48377272
 /run/beamOn 500000
 
 /detector/setThickness 8 um
-/random/setSeeds 111003347 8790191
+/random/setSeeds 611018347 48385191
 /run/beamOn 500000
 
 /detector/setThickness 9 um
-/random/setSeeds 111103350 8798110
+/random/setSeeds 611118350 48393110
 /run/beamOn 500000
 
 /detector/setThickness 10 um
-/random/setSeeds 111203353 8806029
+/random/setSeeds 611218353 48401029
 /run/beamOn 500000
 

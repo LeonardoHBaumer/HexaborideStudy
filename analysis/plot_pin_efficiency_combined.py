@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+from hexdata import PIN_THRESHOLD_KEV
 import matplotlib.lines as mlines
 import numpy as np
 import os
@@ -7,7 +8,7 @@ from hexdata import (load_sweep, MATERIALS_ALL, NATURAL_MATS, B10_MATS,
 
 def extract(df):
     n    = len(df)
-    hits = (df['SensorEdep_keV'] > 100).sum()
+    hits = (df['SensorEdep_keV'] > PIN_THRESHOLD_KEV).sum()
     nc   = df['Captured'].sum()
     return {
         'eff':     hits / n,
@@ -23,7 +24,7 @@ FS_LEGEND = 18
 
 fig, ax = plt.subplots(figsize=(19.7, 19.7))  # ~50 x 50 cm
 
-for mat in NATURAL_MATS:
+for mat in MATERIALS_ALL:
     d = load_sweep(mat, 'PracticalPIN', extract)
     if d is None:
         continue
@@ -37,7 +38,7 @@ for mat in NATURAL_MATS:
                 capsize=4, markersize=9, linewidth=2.2)
 
 ax.set_xlabel('Converter thickness (\u00b5m)', fontsize=FS_AXIS)
-ax.set_ylabel('ActiveSi detection efficiency at 100 keV (%)', fontsize=FS_AXIS)
+ax.set_ylabel('ActiveSi detection efficiency at 300 keV (%)', fontsize=FS_AXIS)
 ax.tick_params(axis='both', labelsize=FS_TICK)
 ax.set_title('Practical planar PIN: converter thickness sweep',
              fontsize=FS_TITLE, pad=20)
@@ -77,6 +78,9 @@ fig.legend(handles=element_handles, title='Element', fontsize=FS_LEGEND,
 fig.legend(handles=li_handles, title='Li doping', fontsize=FS_LEGEND,
           title_fontsize=FS_LEGEND_TITLE, loc='lower center',
           bbox_to_anchor=(0.5, -0.03), ncol=1, frameon=False)
+fig.legend(handles=enrich_handles, title='B enrichment', fontsize=FS_LEGEND,
+          title_fontsize=FS_LEGEND_TITLE, loc='lower right',
+          bbox_to_anchor=(0.94, -0.03), ncol=1, frameon=False)
 
 plt.tight_layout(rect=[0, 0.08, 1, 1])
 
@@ -84,8 +88,8 @@ outfile = os.path.join(OUT_DIR, 'pin_efficiency_combined.png')
 plt.savefig(outfile, dpi=300, bbox_inches='tight')
 plt.show()
 
-print("\nPeak efficiency (100 keV threshold):")
-for mat in NATURAL_MATS:
+print("\nPeak efficiency (300 keV threshold):")
+for mat in MATERIALS_ALL:
     d = load_sweep(mat, 'PracticalPIN', extract)
     if d is None:
         continue

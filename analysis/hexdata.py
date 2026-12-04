@@ -31,6 +31,10 @@ COLUMNS = [
                          #     (absent in CSVs from before the gamma-counting fix)
 ]
 
+# Reference threshold of the PracticalPIN sensor (agreed 2026-12-03): the value used by the
+# 10B-converter literature (McGregor 2003, Shultis & McGregor 2006, Alanazi 2026).
+PIN_THRESHOLD_KEV = 300
+
 MATERIALS      = ['CaB6', 'SrB6', 'BaB6']
 MATERIALS_B10  = ['CaB6_B10', 'SrB6_B10', 'BaB6_B10']
 MATERIALS_Li1  = ['CaB6_Li1', 'SrB6_Li1', 'BaB6_Li1']
